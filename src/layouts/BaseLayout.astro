@@ -84,6 +84,21 @@ const currentYear = new Date().getFullYear();
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
         document.documentElement.dataset.theme = theme;
+
+        const hideBrokenImg = (img) => {
+          if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
+          const parent = img.parentElement;
+          img.remove();
+          if (parent && parent.tagName === 'P' && parent.childNodes.length === 0) {
+            parent.remove();
+          }
+        };
+        document.addEventListener('error', (e) => hideBrokenImg(e.target), true);
+        document.addEventListener('DOMContentLoaded', () => {
+          document.querySelectorAll('.prose img').forEach((img) => {
+            if (img.complete && img.naturalWidth === 0) hideBrokenImg(img);
+          });
+        });
       })();
     </script>
   </head>
