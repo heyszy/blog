@@ -25,8 +25,8 @@ const rows = posts.map((post) => {
     <p class="empty-state">{fallbackEmpty}</p>
   ) : (
     <ul class="entry-list">
-      {rows.map(({ post, year, showYear }) => (
-        <li class="entry-item">
+      {rows.map(({ post, year, showYear }, idx) => (
+        <li class="entry-item" style={`--stagger: ${Math.min(idx, 10)}`}>
           <a href={post.url} class="entry-row">
             <span class="entry-year" aria-hidden={!showYear ? 'true' : undefined}>
               {showYear ? year : ''}

@@ -34,7 +34,8 @@ const alternateUrl = localePath(getOtherLocale(locale), '/');
         <div class="section-bar">
           <h2 class="section-label">{t.home.dailyHeading}</h2>
           <a href={localePath(locale, '/daily')} class="section-more">
-            {t.home.viewAllDaily} →
+            <span>{t.home.viewAllDaily}</span>
+            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>
         <PostList posts={recentDaily} locale={locale} emptyText={t.home.emptyDaily} />

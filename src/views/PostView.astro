@@ -33,6 +33,7 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
   publishedTime={pubDate.toISOString()}
   activeNav={isDaily ? 'daily' : 'posts'}
 >
+  <div class="reading-progress" aria-hidden="true"></div>
   <article class="article-shell">
     <TableOfContents
       headings={headings}
@@ -112,4 +113,53 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
       </a>
     </footer>
   </article>
+
+  <script is:inline>
+    (() => {
+      // Fallback reading progress for browsers without CSS scroll-driven animations
+      const bar = document.querySelector('.reading-progress');
+      if (bar && !CSS.supports('animation-timeline', 'scroll()')) {
+        let ticking = false;
+        const updateBar = () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = `scaleX(${pct})`;
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(updateBar);
+          }
+        }, { passive: true });
+        updateBar();
+      }
+
+      // Active TOC scroll-spy
+      const tocLinks = [...document.querySelectorAll('.toc-desktop .toc-list a')];
+      if (!tocLinks.length) return;
+      const targets = tocLinks
+        .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
+        .filter((x) => x.el);
+      if (!targets.length) return;
+
+      const setActive = (id) => {
+        for (const { a, el } of targets) {
+          a.classList.toggle('is-active', el.id === id);
+        }
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting);
+          if (visible.length) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '0px 0px -70% 0px', threshold: 0 }
+      );
+      targets.forEach(({ el }) => observer.observe(el));
+      setActive(targets[0].el.id);
+    })();
+  </script>
 </BaseLayout>
