@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
-import { getPostsByLocale } from '../lib/posts';
+import { getDailyByLocale, getPostsByLocale } from '../lib/posts';
 
 interface Props {
   locale: Locale;
@@ -10,7 +10,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI[locale];
-const posts = await getPostsByLocale(locale);
+const [posts, allDaily] = await Promise.all([
+  getPostsByLocale(locale),
+  getDailyByLocale(locale),
+]);
+const recentDaily = allDaily.slice(0, 12);
 const alternateUrl = localePath(getOtherLocale(locale), '/');
 ---
 
@@ -20,10 +24,21 @@ const alternateUrl = localePath(getOtherLocale(locale), '/');
   alternateUrl={alternateUrl}
   activeNav="posts"
 >
-  <section class="intro">
-    <h1>{t.siteTitle}</h1>
-    <p>{t.homeIntro}</p>
+  <section class="home-section" aria-label={t.nav.posts}>
+    <PostList posts={posts} locale={locale} emptyText={t.home.empty} />
   </section>
 
-  <PostList posts={posts} locale={locale} />
+  {
+    recentDaily.length > 0 && (
+      <section class="home-section" aria-label={t.home.dailyHeading}>
+        <div class="section-bar">
+          <h2 class="section-label">{t.home.dailyHeading}</h2>
+          <a href={localePath(locale, '/daily')} class="section-more">
+            {t.home.viewAllDaily} →
+          </a>
+        </div>
+        <PostList posts={recentDaily} locale={locale} emptyText={t.home.emptyDaily} />
+      </section>
+    )
+  }
 </BaseLayout>

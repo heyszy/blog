@@ -1,0 +1,20 @@
+---
+import PostView from '../../views/PostView.astro';
+import { getDailyByLocale, type ContentItem } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const issues = await getDailyByLocale('zh');
+  return issues.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: ContentItem;
+}
+
+const { post } = Astro.props;
+---
+
+<PostView post={post} locale="zh" />

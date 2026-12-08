@@ -1,6 +1,6 @@
 ---
 import TagDetailView from '../../../views/TagDetailView.astro';
-import { getPostsByTag, getTagsByLocale, type PostItem } from '../../../lib/posts';
+import { getItemsByTag, getTagsByLocale, type ContentItem } from '../../../lib/posts';
 
 export async function getStaticPaths() {
   const tags = await getTagsByLocale('en');
@@ -10,7 +10,7 @@ export async function getStaticPaths() {
       props: {
         tagName: tag.name,
         tagSlug: tag.slug,
-        posts: await getPostsByTag('en', tag.slug),
+        posts: await getItemsByTag('en', tag.slug),
       },
     }))
   );
@@ -19,7 +19,7 @@ export async function getStaticPaths() {
 interface Props {
   tagName: string;
   tagSlug: string;
-  posts: PostItem[];
+  posts: ContentItem[];
 }
 
 const { tagName, tagSlug, posts } = Astro.props;

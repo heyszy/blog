@@ -1,14 +1,19 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getOtherLocale, localePath, type Locale } from '../i18n/config';
 
-export interface PostItem {
-  entry: CollectionEntry<'posts'>;
+export type ContentKind = 'posts' | 'daily';
+
+export interface ContentItem {
+  kind: ContentKind;
+  entry: CollectionEntry<'posts'> | CollectionEntry<'daily'>;
   locale: Locale;
   slug: string;
   translationKey: string;
   readingMinutes: number;
   url: string;
 }
+
+export type PostItem = ContentItem;
 
 export function estimateReadingMinutes(markdown: string | undefined): number {
   if (!markdown) return 1;
@@ -28,7 +33,11 @@ export function estimateReadingMinutes(markdown: string | undefined): number {
 }
 
 function parseEntryId(id: string): { locale: Locale; slug: string } | null {
-  const normalized = id.replace(/\\/g, '/').replace(/\.md$/i, '');
+  const normalized = id
+    .replace(/\\/g, '/')
+    .replace(/\/index\.md$/i, '')
+    .replace(/\.md$/i, '')
+    .replace(/\/index$/i, '');
   const slashIndex = normalized.indexOf('/');
   if (slashIndex === -1) return null;
   const prefix = normalized.slice(0, slashIndex);
@@ -37,22 +46,25 @@ function parseEntryId(id: string): { locale: Locale; slug: string } | null {
   return { locale: prefix, slug };
 }
 
-export async function getAllPosts(): Promise<PostItem[]> {
-  const entries = await getCollection('posts', ({ data }) => {
+async function loadCollectionItems(kind: ContentKind): Promise<ContentItem[]> {
+  const entries = await getCollection(kind, ({ data }) => {
     return import.meta.env.PROD ? !data.draft : true;
   });
 
-  const items: PostItem[] = [];
+  const routePrefix = kind === 'daily' ? '/daily' : '/posts';
+  const items: ContentItem[] = [];
+
   for (const entry of entries) {
     const parsed = parseEntryId(entry.id);
     if (!parsed) continue;
     items.push({
+      kind,
       entry,
       locale: parsed.locale,
       slug: parsed.slug,
       translationKey: entry.data.translationKey ?? parsed.slug,
       readingMinutes: estimateReadingMinutes(entry.body),
-      url: localePath(parsed.locale, `/posts/${parsed.slug}`),
+      url: localePath(parsed.locale, `${routePrefix}/${parsed.slug}`),
     });
   }
 
@@ -61,15 +73,33 @@ export async function getAllPosts(): Promise<PostItem[]> {
   );
 }
 
-export async function getPostsByLocale(locale: Locale): Promise<PostItem[]> {
-  const all = await getAllPosts();
-  return all.filter((post) => post.locale === locale);
+export async function getPostsByLocale(locale: Locale): Promise<ContentItem[]> {
+  const all = await loadCollectionItems('posts');
+  return all.filter((item) => item.locale === locale);
 }
 
-export async function findTranslatedPost(post: PostItem): Promise<PostItem | undefined> {
-  const targetLocale = getOtherLocale(post.locale);
-  const targetPosts = await getPostsByLocale(targetLocale);
-  return targetPosts.find((candidate) => candidate.translationKey === post.translationKey);
+export async function getDailyByLocale(locale: Locale): Promise<ContentItem[]> {
+  const all = await loadCollectionItems('daily');
+  return all.filter((item) => item.locale === locale);
+}
+
+export async function getAllContentByLocale(locale: Locale): Promise<ContentItem[]> {
+  const [posts, daily] = await Promise.all([
+    getPostsByLocale(locale),
+    getDailyByLocale(locale),
+  ]);
+  return [...posts, ...daily].sort(
+    (a, b) => b.entry.data.pubDate.getTime() - a.entry.data.pubDate.getTime()
+  );
+}
+
+export async function findTranslatedItem(item: ContentItem): Promise<ContentItem | undefined> {
+  const targetLocale = getOtherLocale(item.locale);
+  const candidates =
+    item.kind === 'daily'
+      ? await getDailyByLocale(targetLocale)
+      : await getPostsByLocale(targetLocale);
+  return candidates.find((candidate) => candidate.translationKey === item.translationKey);
 }
 
 export function slugifyTag(tag: string): string {
@@ -83,11 +113,11 @@ export interface TagSummary {
 }
 
 export async function getTagsByLocale(locale: Locale): Promise<TagSummary[]> {
-  const posts = await getPostsByLocale(locale);
+  const items = await getAllContentByLocale(locale);
   const map = new Map<string, TagSummary>();
 
-  for (const post of posts) {
-    for (const rawTag of post.entry.data.tags) {
+  for (const item of items) {
+    for (const rawTag of item.entry.data.tags) {
       const slug = slugifyTag(rawTag);
       const existing = map.get(slug);
       if (existing) {
@@ -103,25 +133,9 @@ export async function getTagsByLocale(locale: Locale): Promise<TagSummary[]> {
   );
 }
 
-export async function getPostsByTag(locale: Locale, tagSlug: string): Promise<PostItem[]> {
-  const posts = await getPostsByLocale(locale);
-  return posts.filter((post) =>
-    post.entry.data.tags.some((tag) => slugifyTag(tag) === tagSlug)
+export async function getItemsByTag(locale: Locale, tagSlug: string): Promise<ContentItem[]> {
+  const items = await getAllContentByLocale(locale);
+  return items.filter((item) =>
+    item.entry.data.tags.some((tag) => slugifyTag(tag) === tagSlug)
   );
-}
-
-export function groupPostsByYear(posts: PostItem[]): Array<{ year: number; posts: PostItem[] }> {
-  const groups = new Map<number, PostItem[]>();
-  for (const post of posts) {
-    const year = post.entry.data.pubDate.getFullYear();
-    const list = groups.get(year);
-    if (list) {
-      list.push(post);
-    } else {
-      groups.set(year, [post]);
-    }
-  }
-  return Array.from(groups.entries())
-    .sort((a, b) => b[0] - a[0])
-    .map(([year, list]) => ({ year, posts: list }));
 }

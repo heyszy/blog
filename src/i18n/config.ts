@@ -14,16 +14,23 @@ export const UI = {
   zh: {
     langTag: 'zh-CN',
     siteTitle: 'Zheyu',
-    siteDescription: 'Zheyu 的个人博客，记录技术、工程与思考。',
-    homeIntro: '写代码，做产品，偶尔记录一些关于软件工程与生活的技术笔记。',
+    siteDescription: 'Zheyu 的个人博客与 Daily 每日观察。',
     nav: {
       posts: '文章',
+      daily: 'Daily',
       tags: '标签',
       about: '关于',
     },
     home: {
-      recentPosts: '最新文章',
+      dailyHeading: 'Daily',
+      viewAllDaily: '全部',
       empty: '暂时还没有文章。',
+      emptyDaily: '暂时还没有 Daily。',
+    },
+    daily: {
+      title: 'Daily',
+      description: '每日科技、开发工具与有意思的互联网观察。',
+      backToList: '返回 Daily',
     },
     post: {
       toc: '目录',
@@ -34,7 +41,7 @@ export const UI = {
     },
     tags: {
       title: '标签',
-      description: '按标签浏览所有文章。',
+      description: '按标签浏览所有内容。',
       allTags: '所有标签',
       tagHeading: (tag: string) => `#${tag}`,
       count: (n: number) => `${n} 篇`,
@@ -57,16 +64,23 @@ export const UI = {
   en: {
     langTag: 'en-US',
     siteTitle: 'Zheyu',
-    siteDescription: "Zheyu's personal blog on software engineering, tools, and ideas.",
-    homeIntro: 'Building software, exploring the web, and writing occasional notes on engineering and craft.',
+    siteDescription: "Zheyu's personal blog and Daily notes.",
     nav: {
       posts: 'Posts',
+      daily: 'Daily',
       tags: 'Tags',
       about: 'About',
     },
     home: {
-      recentPosts: 'Writing',
+      dailyHeading: 'Daily',
+      viewAllDaily: 'All',
       empty: 'No posts yet.',
+      emptyDaily: 'No Daily issues yet.',
+    },
+    daily: {
+      title: 'Daily',
+      description: 'Daily notes on tech, software, tools, and interesting finds.',
+      backToList: 'Back to Daily',
     },
     post: {
       toc: 'Contents',
@@ -77,10 +91,10 @@ export const UI = {
     },
     tags: {
       title: 'Tags',
-      description: 'Browse all posts by tag.',
+      description: 'Browse all content by tag.',
       allTags: 'All tags',
       tagHeading: (tag: string) => `#${tag}`,
-      count: (n: number) => (n === 1 ? '1 post' : `${n} posts`),
+      count: (n: number) => (n === 1 ? '1 entry' : `${n} entries`),
       empty: 'No tags yet.',
     },
     about: {
@@ -123,11 +137,4 @@ export function formatDate(date: Date, locale: Locale, short = false): string {
     month: locale === 'zh' ? 'long' : 'short',
     day: 'numeric',
   }).format(date);
-}
-
-export function formatFullDateNumeric(date: Date): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
 }

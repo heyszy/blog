@@ -1,40 +1,40 @@
 ---
-import { formatDate, UI, type Locale } from '../i18n/config';
-import { groupPostsByYear, type PostItem } from '../lib/posts';
+import { UI, type Locale } from '../i18n/config';
+import type { ContentItem } from '../lib/posts';
 
 interface Props {
-  posts: PostItem[];
+  posts: ContentItem[];
   locale: Locale;
+  emptyText?: string;
 }
 
-const { posts, locale } = Astro.props;
-const t = UI[locale];
-const groups = groupPostsByYear(posts);
+const { posts, locale, emptyText } = Astro.props;
+const fallbackEmpty = emptyText ?? UI[locale].home.empty;
+
+let lastYear: number | null = null;
+const rows = posts.map((post) => {
+  const year = post.entry.data.pubDate.getFullYear();
+  const showYear = year !== lastYear;
+  lastYear = year;
+  return { post, year, showYear };
+});
 ---
 
 {
-  groups.length === 0 ? (
-    <p class="empty-state">{t.home.empty}</p>
+  rows.length === 0 ? (
+    <p class="empty-state">{fallbackEmpty}</p>
   ) : (
-    groups.map(({ year, posts: yearPosts }) => (
-      <section class="year-group" aria-label={String(year)}>
-        <h2 class="year-heading">{year}</h2>
-        <ul class="post-list">
-          {yearPosts.map((post) => (
-            <li class="post-row">
-              <a href={post.url} class="post-row-link">
-                {post.entry.data.title}
-              </a>
-              <time
-                class="post-row-date"
-                datetime={post.entry.data.pubDate.toISOString()}
-              >
-                {formatDate(post.entry.data.pubDate, locale, true)}
-              </time>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
+    <ul class="entry-list">
+      {rows.map(({ post, year, showYear }) => (
+        <li class="entry-item">
+          <a href={post.url} class="entry-row">
+            <span class="entry-year" aria-hidden={!showYear ? 'true' : undefined}>
+              {showYear ? year : ''}
+            </span>
+            <span class="entry-title">{post.entry.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }

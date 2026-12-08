@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
+import { getDailyByLocale } from '../lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const issues = await getDailyByLocale(locale);
+const alternateUrl = localePath(getOtherLocale(locale), '/daily');
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.daily.title}
+  description={t.daily.description}
+  alternateUrl={alternateUrl}
+  activeNav="daily"
+>
+  <header class="page-header">
+    <h1>{t.daily.title}</h1>
+    <p>{t.daily.description}</p>
+  </header>
+
+  <PostList posts={issues} locale={locale} emptyText={t.home.emptyDaily} />
+</BaseLayout>

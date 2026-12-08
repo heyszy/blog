@@ -3,21 +3,25 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import { formatDate, getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
-import { findTranslatedPost, slugifyTag, type PostItem } from '../lib/posts';
+import { findTranslatedItem, slugifyTag, type ContentItem } from '../lib/posts';
 
 interface Props {
-  post: PostItem;
+  post: ContentItem;
   locale: Locale;
 }
 
 const { post, locale } = Astro.props;
 const t = UI[locale];
 const { Content, headings } = await render(post.entry);
-const translatedPost = await findTranslatedPost(post);
-const alternateUrl = translatedPost
-  ? translatedPost.url
-  : localePath(getOtherLocale(locale), '/');
+const translatedItem = await findTranslatedItem(post);
+const fallbackAlt = post.kind === 'daily' ? '/daily' : '/';
+const alternateUrl = translatedItem
+  ? translatedItem.url
+  : localePath(getOtherLocale(locale), fallbackAlt);
 const { title, description, pubDate, updatedDate, tags } = post.entry.data;
+const isDaily = post.kind === 'daily';
+const backHref = isDaily ? localePath(locale, '/daily') : localePath(locale, '/');
+const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
 ---
 
 <BaseLayout
@@ -27,7 +31,7 @@ const { title, description, pubDate, updatedDate, tags } = post.entry.data;
   alternateUrl={alternateUrl}
   ogType="article"
   publishedTime={pubDate.toISOString()}
-  activeNav="posts"
+  activeNav={isDaily ? 'daily' : 'posts'}
 >
   <article class="article-shell">
     <TableOfContents headings={headings} locale={locale} variant="desktop" />
@@ -49,10 +53,10 @@ const { title, description, pubDate, updatedDate, tags } = post.entry.data;
           )
         }
         {
-          translatedPost && (
+          translatedItem && (
             <>
               <span class="meta-sep" aria-hidden="true">·</span>
-              <a href={translatedPost.url} class="article-alt-link">
+              <a href={translatedItem.url} class="article-alt-link">
                 {t.post.readOtherLang}
               </a>
             </>
@@ -85,8 +89,8 @@ const { title, description, pubDate, updatedDate, tags } = post.entry.data;
     </div>
 
     <footer class="article-footer">
-      <a href={localePath(locale, '/')} class="back-link">
-        ← {t.post.backToHome}
+      <a href={backHref} class="back-link">
+        ← {backLabel}
       </a>
     </footer>
   </article>
