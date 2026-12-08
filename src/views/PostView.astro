@@ -18,7 +18,7 @@ const fallbackAlt = post.kind === 'daily' ? '/daily' : '/';
 const alternateUrl = translatedItem
   ? translatedItem.url
   : localePath(getOtherLocale(locale), fallbackAlt);
-const { title, description, pubDate, updatedDate, tags } = post.entry.data;
+const { title, description, pubDate, updatedDate, author, tags } = post.entry.data;
 const isDaily = post.kind === 'daily';
 const backHref = isDaily ? localePath(locale, '/daily') : localePath(locale, '/');
 const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
@@ -39,6 +39,14 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
     <header class="article-header">
       <h1 class="article-title">{title}</h1>
       <div class="article-meta">
+        {
+          author && (
+            <>
+              <span>{author}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+            </>
+          )
+        }
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span>{t.post.readingTime(post.readingMinutes)}</span>
