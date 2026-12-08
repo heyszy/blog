@@ -1,0 +1,46 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { UI, type Locale } from '../i18n/config';
+
+interface Props {
+  headings: MarkdownHeading[];
+  locale: Locale;
+  variant: 'mobile' | 'desktop';
+}
+
+const { headings, locale, variant } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const t = UI[locale];
+---
+
+{
+  items.length > 0 && variant === 'mobile' && (
+    <details class="toc-mobile">
+      <summary>{t.post.toc}</summary>
+      <ul class="toc-list">
+        {items.map((h) => (
+          <li class={`depth-${h.depth}`}>
+            <a href={`#${h.slug}`}>{h.text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+{
+  items.length > 0 && variant === 'desktop' && (
+    <aside class="toc-desktop" aria-label={t.post.toc}>
+      <nav class="toc-sticky">
+        <p class="toc-title">{t.post.toc}</p>
+        <ul class="toc-list">
+          {items.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </aside>
+  )
+}

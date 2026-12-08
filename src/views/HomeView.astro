@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
+import { getPostsByLocale } from '../lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const posts = await getPostsByLocale(locale);
+const alternateUrl = localePath(getOtherLocale(locale), '/');
+---
+
+<BaseLayout
+  locale={locale}
+  description={t.siteDescription}
+  alternateUrl={alternateUrl}
+  activeNav="posts"
+>
+  <section class="intro">
+    <h1>{t.siteTitle}</h1>
+    <p>{t.homeIntro}</p>
+  </section>
+
+  <PostList posts={posts} locale={locale} />
+</BaseLayout>

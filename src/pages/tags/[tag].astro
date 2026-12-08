@@ -1,0 +1,28 @@
+---
+import TagDetailView from '../../views/TagDetailView.astro';
+import { getPostsByTag, getTagsByLocale, type PostItem } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const tags = await getTagsByLocale('zh');
+  return Promise.all(
+    tags.map(async (tag) => ({
+      params: { tag: tag.slug },
+      props: {
+        tagName: tag.name,
+        tagSlug: tag.slug,
+        posts: await getPostsByTag('zh', tag.slug),
+      },
+    }))
+  );
+}
+
+interface Props {
+  tagName: string;
+  tagSlug: string;
+  posts: PostItem[];
+}
+
+const { tagName, tagSlug, posts } = Astro.props;
+---
+
+<TagDetailView locale="zh" tagName={tagName} tagSlug={tagSlug} posts={posts} />

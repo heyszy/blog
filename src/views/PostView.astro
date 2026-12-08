@@ -1,0 +1,93 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import { formatDate, getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
+import { findTranslatedPost, slugifyTag, type PostItem } from '../lib/posts';
+
+interface Props {
+  post: PostItem;
+  locale: Locale;
+}
+
+const { post, locale } = Astro.props;
+const t = UI[locale];
+const { Content, headings } = await render(post.entry);
+const translatedPost = await findTranslatedPost(post);
+const alternateUrl = translatedPost
+  ? translatedPost.url
+  : localePath(getOtherLocale(locale), '/');
+const { title, description, pubDate, updatedDate, tags } = post.entry.data;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  alternateUrl={alternateUrl}
+  ogType="article"
+  publishedTime={pubDate.toISOString()}
+  activeNav="posts"
+>
+  <article class="article-shell">
+    <TableOfContents headings={headings} locale={locale} variant="desktop" />
+
+    <header class="article-header">
+      <h1 class="article-title">{title}</h1>
+      <div class="article-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span>{t.post.readingTime(post.readingMinutes)}</span>
+        {
+          updatedDate && (
+            <>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>
+                {t.post.updated} {formatDate(updatedDate, locale)}
+              </span>
+            </>
+          )
+        }
+        {
+          translatedPost && (
+            <>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <a href={translatedPost.url} class="article-alt-link">
+                {t.post.readOtherLang}
+              </a>
+            </>
+          )
+        }
+      </div>
+
+      {
+        tags.length > 0 && (
+          <ul class="tag-list article-tags">
+            {tags.map((tag) => (
+              <li>
+                <a
+                  href={localePath(locale, `/tags/${slugifyTag(tag)}`)}
+                  class="tag-pill"
+                >
+                  #{tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+
+    <TableOfContents headings={headings} locale={locale} variant="mobile" />
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="article-footer">
+      <a href={localePath(locale, '/')} class="back-link">
+        ← {t.post.backToHome}
+      </a>
+    </footer>
+  </article>
+</BaseLayout>

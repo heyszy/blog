@@ -1,0 +1,20 @@
+---
+import PostView from '../../../views/PostView.astro';
+import { getPostsByLocale, type PostItem } from '../../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPostsByLocale('en');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: PostItem;
+}
+
+const { post } = Astro.props;
+---
+
+<PostView post={post} locale="en" />

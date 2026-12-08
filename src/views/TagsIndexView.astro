@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getOtherLocale, localePath, UI, type Locale } from '../i18n/config';
+import { getTagsByLocale } from '../lib/posts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const tags = await getTagsByLocale(locale);
+const alternateUrl = localePath(getOtherLocale(locale), '/tags');
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.tags.title}
+  description={t.tags.description}
+  alternateUrl={alternateUrl}
+  activeNav="tags"
+>
+  <header class="page-header">
+    <h1>{t.tags.title}</h1>
+    <p>{t.tags.description}</p>
+  </header>
+
+  {
+    tags.length === 0 ? (
+      <p class="empty-state">{t.tags.empty}</p>
+    ) : (
+      <ul class="tag-list">
+        {tags.map((tag) => (
+          <li>
+            <a href={localePath(locale, `/tags/${tag.slug}`)} class="tag-pill">
+              <span>#{tag.name}</span>
+              <span class="tag-count">{tag.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>

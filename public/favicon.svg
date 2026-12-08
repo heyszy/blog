@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    rect { fill: #171717; }
+    text { fill: #fcfcfc; }
+    @media (prefers-color-scheme: dark) {
+      rect { fill: #ededed; }
+      text { fill: #111111; }
+    }
+  </style>
+  <rect width="32" height="32" rx="7" />
+  <text x="16" y="22" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="17" font-weight="600">Z</text>
+</svg>

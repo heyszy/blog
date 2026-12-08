@@ -1,0 +1,40 @@
+---
+import { formatDate, UI, type Locale } from '../i18n/config';
+import { groupPostsByYear, type PostItem } from '../lib/posts';
+
+interface Props {
+  posts: PostItem[];
+  locale: Locale;
+}
+
+const { posts, locale } = Astro.props;
+const t = UI[locale];
+const groups = groupPostsByYear(posts);
+---
+
+{
+  groups.length === 0 ? (
+    <p class="empty-state">{t.home.empty}</p>
+  ) : (
+    groups.map(({ year, posts: yearPosts }) => (
+      <section class="year-group" aria-label={String(year)}>
+        <h2 class="year-heading">{year}</h2>
+        <ul class="post-list">
+          {yearPosts.map((post) => (
+            <li class="post-row">
+              <a href={post.url} class="post-row-link">
+                {post.entry.data.title}
+              </a>
+              <time
+                class="post-row-date"
+                datetime={post.entry.data.pubDate.toISOString()}
+              >
+                {formatDate(post.entry.data.pubDate, locale, true)}
+              </time>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  )
+}
