@@ -135,7 +135,7 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
         updateBar();
       }
 
-      // Active TOC scroll-spy
+      // Active TOC scroll-spy (accurate even on fast scroll or jump)
       const tocLinks = [...document.querySelectorAll('.toc-desktop .toc-list a')];
       if (!tocLinks.length) return;
       const targets = tocLinks
@@ -143,23 +143,26 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
         .filter((x) => x.el);
       if (!targets.length) return;
 
-      const setActive = (id) => {
-        for (const { a, el } of targets) {
-          a.classList.toggle('is-active', el.id === id);
-        }
-      };
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.filter((e) => e.isIntersecting);
-          if (visible.length) {
-            setActive(visible[0].target.id);
+      let spyTicking = false;
+      const updateActiveToc = () => {
+        let current = targets[0];
+        for (const item of targets) {
+          if (item.el.getBoundingClientRect().top <= 140) {
+            current = item;
           }
-        },
-        { rootMargin: '0px 0px -70% 0px', threshold: 0 }
-      );
-      targets.forEach(({ el }) => observer.observe(el));
-      setActive(targets[0].el.id);
+        }
+        for (const item of targets) {
+          item.a.classList.toggle('is-active', item === current);
+        }
+        spyTicking = false;
+      };
+      window.addEventListener('scroll', () => {
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(updateActiveToc);
+        }
+      }, { passive: true });
+      updateActiveToc();
     })();
   </script>
 </BaseLayout>
