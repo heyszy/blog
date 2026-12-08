@@ -657,6 +657,11 @@ main {
   text-decoration-color: var(--link-underline-hover);
 }
 
+.prose a:has(> img) {
+  display: block;
+  text-decoration: none;
+}
+
 .prose ul,
 .prose ol {
   margin: 0 0 1.2rem;

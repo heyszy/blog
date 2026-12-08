@@ -17,6 +17,7 @@
 - `@xiaomovps`
 - `@jesselaunz`
 - `@aigclink`
+- `@ClaudeDevs`
 
 ## Tracked Blogs & News
 
@@ -26,4 +27,5 @@ Only track the named sites below (do not expand to arbitrary tech news outlets):
 - **Anthropic Newsroom**: https://www.anthropic.com/news
 - **Anthropic Research**: https://www.anthropic.com/research
 - **Claude Official Articles**: https://claude.com/resources/articles
+- **Claude Developers**: https://claude.dev
 - **Sukka's Blog**: https://blog.skk.moe/

@@ -87,10 +87,16 @@ const currentYear = new Date().getFullYear();
 
         const hideBrokenImg = (img) => {
           if (!(img instanceof HTMLImageElement) || !img.closest('.prose')) return;
-          const parent = img.parentElement;
-          img.remove();
-          if (parent && parent.tagName === 'P' && parent.childNodes.length === 0) {
-            parent.remove();
+          let node = img;
+          while (node && node.parentElement) {
+            const parent = node.parentElement;
+            node.remove();
+            const isEmpty = parent.childNodes.length === 0 || (parent.textContent || '').trim() === '' && parent.children.length === 0;
+            if ((parent.tagName === 'A' || parent.tagName === 'P') && isEmpty) {
+              node = parent;
+            } else {
+              break;
+            }
           }
         };
         document.addEventListener('error', (e) => hideBrokenImg(e.target), true);

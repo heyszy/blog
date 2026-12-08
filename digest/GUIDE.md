@@ -49,7 +49,7 @@ Keep the visual style strictly consistent across every issue:
 ### B. Link OG Images Only (No Separate X Media Scraping)
 - Do **not** separately scrape embedded X post photos/media.
 - For linked external pages (blog posts, GitHub releases/repos, official product pages), check if the page exposes a clean `og:image` (or `twitter:image`). Skip tiny icons (< 4 KB), avatars, or broken URLs.
-- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed them in both Chinese and English Markdown via relative paths (`![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)`) so Astro + Sharp auto-optimizes them into lazy-loaded WebP with zero external hotlink failures.
+- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed them in both Chinese and English Markdown as **clickable image links** pointing to the original page (`[![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)](https://original-url)`), so readers can click the OG preview directly to open the source in a new tab while Astro + Sharp auto-optimizes it into lazy-loaded WebP with zero external hotlink failures.
 
 ## 5. File Structure & Bilingual Output
 
