@@ -6,10 +6,11 @@ interface Props {
   headings: MarkdownHeading[];
   locale: Locale;
   variant: 'mobile' | 'desktop';
+  maxDepth?: 2 | 3;
 }
 
-const { headings, locale, variant } = Astro.props;
-const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const { headings, locale, variant, maxDepth = 3 } = Astro.props;
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= maxDepth);
 const t = UI[locale];
 ---
 
@@ -20,7 +21,7 @@ const t = UI[locale];
       <ul class="toc-list">
         {items.map((h) => (
           <li class={`depth-${h.depth}`}>
-            <a href={`#${h.slug}`}>{h.text}</a>
+            <a href={`#${h.slug}`} title={h.text}>{h.text}</a>
           </li>
         ))}
       </ul>
@@ -36,7 +37,7 @@ const t = UI[locale];
         <ul class="toc-list">
           {items.map((h) => (
             <li class={`depth-${h.depth}`}>
-              <a href={`#${h.slug}`}>{h.text}</a>
+              <a href={`#${h.slug}`} title={h.text}>{h.text}</a>
             </li>
           ))}
         </ul>

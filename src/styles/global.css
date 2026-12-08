@@ -418,7 +418,7 @@ main {
     position: absolute;
     top: 0;
     left: calc(100% + 2.75rem);
-    width: 205px;
+    width: 220px;
     height: 100%;
   }
 
@@ -427,14 +427,14 @@ main {
     top: 2.5rem;
     max-height: calc(100vh - 5rem);
     overflow-y: auto;
-    padding-left: 0.85rem;
+    padding-left: 0.9rem;
     border-left: 1px solid var(--border-subtle);
   }
 }
 
 .toc-title {
-  margin: 0 0 0.55rem;
-  font-size: 0.75rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -446,20 +446,30 @@ main {
   margin: 0;
   padding: 0;
   font-size: 0.82rem;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .toc-list li {
-  margin: 0.32rem 0;
+  margin: 0.5rem 0;
 }
 
 .toc-list li.depth-3 {
+  margin: 0.35rem 0;
   padding-left: 0.85rem;
+  font-size: 0.79rem;
 }
 
 .toc-list a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-muted);
   transition: color 0.15s ease;
+}
+
+.toc-list li.depth-2 > a {
+  color: var(--text-secondary);
 }
 
 .toc-list a:hover {

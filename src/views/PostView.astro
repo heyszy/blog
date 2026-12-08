@@ -34,7 +34,12 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
   activeNav={isDaily ? 'daily' : 'posts'}
 >
   <article class="article-shell">
-    <TableOfContents headings={headings} locale={locale} variant="desktop" />
+    <TableOfContents
+      headings={headings}
+      locale={locale}
+      variant="desktop"
+      maxDepth={isDaily ? 2 : 3}
+    />
 
     <header class="article-header">
       <h1 class="article-title">{title}</h1>
@@ -90,7 +95,12 @@ const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
       }
     </header>
 
-    <TableOfContents headings={headings} locale={locale} variant="mobile" />
+    <TableOfContents
+      headings={headings}
+      locale={locale}
+      variant="mobile"
+      maxDepth={isDaily ? 2 : 3}
+    />
 
     <div class="prose">
       <Content />
