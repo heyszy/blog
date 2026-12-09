@@ -102,6 +102,39 @@ export async function findTranslatedItem(item: ContentItem): Promise<ContentItem
   return candidates.find((candidate) => candidate.translationKey === item.translationKey);
 }
 
+export async function getAdjacentItems(
+  item: ContentItem
+): Promise<{ newer?: ContentItem; older?: ContentItem }> {
+  const list =
+    item.kind === 'daily'
+      ? await getDailyByLocale(item.locale)
+      : await getPostsByLocale(item.locale);
+  const index = list.findIndex((candidate) => candidate.slug === item.slug);
+  if (index === -1) return {};
+  return {
+    newer: index > 0 ? list[index - 1] : undefined,
+    older: index < list.length - 1 ? list[index + 1] : undefined,
+  };
+}
+
+export function buildSeoTitle(item: ContentItem): string {
+  const { title, seoTitle, description } = item.entry.data;
+  if (seoTitle) return seoTitle;
+  if (item.kind !== 'daily') return title;
+
+  const firstClause = description
+    .split(/[，,。.;；]/)[0]
+    ?.trim();
+  if (!firstClause) return title;
+
+  const maxLen = item.locale === 'zh' ? 32 : 60;
+  const snippet =
+    firstClause.length > maxLen
+      ? `${firstClause.slice(0, maxLen).trimEnd()}…`
+      : firstClause;
+  return `${title} · ${snippet}`;
+}
+
 export function slugifyTag(tag: string): string {
   return tag.trim().toLowerCase().replace(/\s+/g, '-');
 }

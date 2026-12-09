@@ -9,13 +9,28 @@ interface Props {
 const { locale } = Astro.props;
 const t = UI[locale];
 const alternateUrl = localePath(getOtherLocale(locale), '/about');
+const aboutUrl = new URL(localePath(locale, '/about'), SITE.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: aboutUrl,
+  inLanguage: t.langTag,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: SITE.url,
+    sameAs: [SITE.github],
+  },
+};
 ---
 
 <BaseLayout
   locale={locale}
   title={t.about.title}
   description={t.about.description}
-  alternateUrl={alternateUrl}
+  switchHref={alternateUrl}
+  hreflangUrl={alternateUrl}
+  jsonLd={jsonLd}
   activeNav="about"
 >
   <header class="page-header">

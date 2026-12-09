@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 const articleSchema = z.object({
   title: z.string(),
+  seoTitle: z.string().optional(),
   description: z.string(),
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
@@ -11,6 +12,7 @@ const articleSchema = z.object({
   tags: z.array(z.string()).default([]),
   draft: z.boolean().default(false),
   translationKey: z.string().optional(),
+  ogImage: z.string().optional(),
 });
 
 const posts = defineCollection({

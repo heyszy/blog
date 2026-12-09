@@ -16,16 +16,19 @@ const t = UI[locale];
 const otherLocale = getOtherLocale(locale);
 const otherTags = await getTagsByLocale(otherLocale);
 const hasOtherTag = otherTags.some((tag) => tag.slug === tagSlug);
-const alternateUrl = hasOtherTag
+const switchHref = hasOtherTag
   ? localePath(otherLocale, `/tags/${tagSlug}`)
   : localePath(otherLocale, '/tags');
+const hreflangUrl = hasOtherTag ? localePath(otherLocale, `/tags/${tagSlug}`) : undefined;
 ---
 
 <BaseLayout
   locale={locale}
   title={t.tags.tagHeading(tagName)}
   description={`${t.tags.tagHeading(tagName)} · ${t.tags.count(posts.length)}`}
-  alternateUrl={alternateUrl}
+  switchHref={switchHref}
+  hreflangUrl={hreflangUrl}
+  robots="noindex, follow"
   activeNav="tags"
 >
   <header class="page-header">

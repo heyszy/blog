@@ -8,12 +8,14 @@ export const SITE = {
   author: 'Zheyu',
   github: 'https://github.com/heyszy',
   githubHandle: 'heyszy',
+  defaultOgImage: '/og-default.png',
 } as const;
 
 export const UI = {
   zh: {
     langTag: 'zh-CN',
     siteTitle: 'Zheyu',
+    homeTitle: 'Zheyu · 个人博客与科技 Daily',
     siteDescription: 'Zheyu 的个人博客与 Daily 每日观察。',
     nav: {
       posts: '文章',
@@ -38,6 +40,8 @@ export const UI = {
       readOtherLang: 'Read in English',
       updated: '更新于',
       readingTime: (mins: number) => `${mins} 分钟阅读`,
+      newer: '上一篇',
+      older: '下一篇',
     },
     tags: {
       title: '标签',
@@ -64,6 +68,7 @@ export const UI = {
   en: {
     langTag: 'en-US',
     siteTitle: 'Zheyu',
+    homeTitle: 'Zheyu · Personal Blog & Tech Daily',
     siteDescription: "Zheyu's personal blog and Daily notes.",
     nav: {
       posts: 'Posts',
@@ -88,6 +93,8 @@ export const UI = {
       readOtherLang: '阅读中文版',
       updated: 'Updated',
       readingTime: (mins: number) => `${mins} min read`,
+      newer: 'Newer',
+      older: 'Older',
     },
     tags: {
       title: 'Tags',
