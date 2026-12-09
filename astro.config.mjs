@@ -91,7 +91,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      filter: (page) => !/\/tags\/.+/.test(page) && !/\/404\/?$/.test(page),
+      filter: (page) => !/\/404\/?$/.test(page),
       i18n: {
         defaultLocale: 'zh',
         locales: {

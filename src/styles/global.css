@@ -420,45 +420,6 @@ main {
   transform: translateX(2px);
 }
 
-/* Tags */
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease,
-    transform 100ms ease-out;
-}
-
-.tag-pill:hover {
-  color: var(--text);
-  border-color: var(--text-muted);
-  background: var(--bg-subtle);
-}
-
-.tag-pill:active {
-  transform: scale(0.96);
-}
-
-.tag-count {
-  color: var(--text-muted);
-  font-size: 0.76rem;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Article layout + sticky desktop TOC */
 .article-shell {
   position: relative;
@@ -504,10 +465,6 @@ main {
 .article-alt-link:hover {
   color: var(--text);
   text-decoration-color: var(--link-underline-hover);
-}
-
-.article-tags {
-  margin-top: 0.9rem;
 }
 
 /* Mobile / inline TOC */

@@ -20,7 +20,6 @@ export const UI = {
     nav: {
       posts: '文章',
       daily: 'Daily',
-      tags: '标签',
       about: '关于',
     },
     home: {
@@ -49,14 +48,6 @@ export const UI = {
       newer: '上一篇',
       older: '下一篇',
     },
-    tags: {
-      title: '标签',
-      description: '按标签浏览所有内容。',
-      allTags: '所有标签',
-      tagHeading: (tag: string) => `#${tag}`,
-      count: (n: number) => `${n} 篇`,
-      empty: '暂无标签。',
-    },
     about: {
       title: '关于',
       description: '关于 Zheyu 与这个博客。',
@@ -79,7 +70,6 @@ export const UI = {
     nav: {
       posts: 'Posts',
       daily: 'Daily',
-      tags: 'Tags',
       about: 'About',
     },
     home: {
@@ -107,14 +97,6 @@ export const UI = {
       readingTime: (mins: number) => `${mins} min read`,
       newer: 'Newer',
       older: 'Older',
-    },
-    tags: {
-      title: 'Tags',
-      description: 'Browse all content by tag.',
-      allTags: 'All tags',
-      tagHeading: (tag: string) => `#${tag}`,
-      count: (n: number) => (n === 1 ? '1 entry' : `${n} entries`),
-      empty: 'No tags yet.',
     },
     about: {
       title: 'About',

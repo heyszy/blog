@@ -20,7 +20,7 @@ interface Props {
   tags?: string[];
   robots?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
-  activeNav?: 'posts' | 'daily' | 'tags' | 'about';
+  activeNav?: 'posts' | 'daily' | 'about';
 }
 
 const {
@@ -184,12 +184,6 @@ const currentYear = new Date().getFullYear();
             aria-current={activeNav === 'daily' ? 'page' : undefined}
           >
             {t.nav.daily}
-          </a>
-          <a
-            href={localePath(locale, '/tags')}
-            aria-current={activeNav === 'tags' ? 'page' : undefined}
-          >
-            {t.nav.tags}
           </a>
           <a
             href={localePath(locale, '/about')}

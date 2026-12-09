@@ -9,7 +9,6 @@ import {
   buildSeoTitle,
   findTranslatedItem,
   getAdjacentItems,
-  slugifyTag,
   type ContentItem,
 } from '../lib/posts';
 
@@ -18,8 +17,8 @@ interface Props {
   locale: Locale;
 }
 
-const dailyCovers = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/daily/*/cover.{jpg,jpeg,png,webp}',
+const contentCovers = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/{daily,posts}/*/cover.{jpg,jpeg,png,webp}',
   { eager: true }
 );
 
@@ -44,9 +43,9 @@ let resolvedOgImage = ogImage;
 let ogImageWidth: number | undefined;
 let ogImageHeight: number | undefined;
 
-if (!resolvedOgImage && isDaily) {
-  const coverMatch = Object.entries(dailyCovers).find(([path]) =>
-    path.includes(`/daily/${post.slug}/cover.`)
+if (!resolvedOgImage) {
+  const coverMatch = Object.entries(contentCovers).find(([path]) =>
+    path.includes(`/${post.kind}/${post.slug}/cover.`)
   );
   if (coverMatch) {
     const optimized = await getImage({
@@ -182,23 +181,6 @@ const jsonLd = [
           )
         }
       </div>
-
-      {
-        tags.length > 0 && (
-          <ul class="tag-list article-tags">
-            {tags.map((tag) => (
-              <li>
-                <a
-                  href={localePath(locale, `/tags/${slugifyTag(tag)}`)}
-                  class="tag-pill"
-                >
-                  #{tag}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )
-      }
     </header>
 
     <TableOfContents
