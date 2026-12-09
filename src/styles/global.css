@@ -758,13 +758,18 @@ html[data-theme="dark"] .toc-backdrop {
   transform: translateX(3px);
 }
 
-/* Prose typography (15px benji.org editorial style) */
+/* Prose typography */
 .prose {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.78;
   color: var(--text);
   animation: rise-in 340ms var(--ease-smooth) 40ms both;
+}
+
+html[lang^="zh"] .prose {
+  font-size: 16px;
+  line-height: 1.85;
 }
 
 .prose > *:first-child {
@@ -1081,6 +1086,39 @@ html[data-theme="dark"] .prose pre.astro-code span {
   .article-title-row {
     flex-direction: column;
     gap: 0.25rem;
+  }
+
+  .prose {
+    font-size: 15.5px;
+    line-height: 1.78;
+  }
+
+  html[lang^="zh"] .entry-title {
+    font-size: 15.5px;
+  }
+
+  html[lang^="zh"] .article-title {
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  html[lang^="zh"] .prose {
+    font-size: 17px;
+    line-height: 1.88;
+  }
+
+  html[lang^="zh"] .prose h2 {
+    font-size: 17px;
+  }
+
+  html[lang^="zh"] .prose h3,
+  html[lang^="zh"] .prose h4 {
+    font-size: 16px;
+  }
+
+  html[lang^="zh"] .prose blockquote {
+    font-size: 15.5px;
+    line-height: 1.8;
   }
 }
 
