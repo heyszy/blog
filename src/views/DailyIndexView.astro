@@ -20,7 +20,6 @@ const alternateUrl = localePath(getOtherLocale(locale), '/daily');
   description={t.daily.description}
   switchHref={alternateUrl}
   hreflangUrl={alternateUrl}
-  activeNav="daily"
 >
   <header class="page-header">
     <h1>{t.daily.title}</h1>
@@ -30,6 +29,5 @@ const alternateUrl = localePath(getOtherLocale(locale), '/daily');
     posts={issues}
     locale={locale}
     emptyText={t.home.emptyDaily}
-    dateMode="short"
   />
 </BaseLayout>

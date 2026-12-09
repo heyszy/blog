@@ -29,7 +29,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
    - **Short, natural newsroom headlines**: aim for **10 to 18 Chinese characters** (or **4 to 9 English words**). Avoid long colon-separated feature checklists (`某公司发布 X：A、B 与 C 同步落地`). Because the desktop right-hand TOC lists `##` headings, crisp short headlines double as a clean front-page index.
    - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`).
    - Include a calm, sharp one-sentence `> **Gemini**：...` / `> **Gemini**: ...` observation on stories where it adds genuine perspective (roughly 3 to 5 across the issue, plus at the end of `简讯` / `In Brief`), rather than forcing a comment on every short item.
-   - Separate standalone stories cleanly with `---`.
+   - Do **not** use Markdown horizontal rules (`---`) between stories — every `##` heading already renders an extending hairline divider, so adding `---` creates redundant double lines.
 4. **`## 简讯` / `## In Brief`** at the end:
    - Compact **text-only** bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never stack a pile of OG images at the bottom of `简讯` / `In Brief`.
 

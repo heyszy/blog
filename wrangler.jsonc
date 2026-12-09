@@ -15,5 +15,16 @@
   ],
   "observability": {
     "enabled": true
+  },
+  "env": {
+    "preview": {
+      "name": "zheyu-blog-preview",
+      "routes": [
+        {
+          "pattern": "preview.zheyu.me",
+          "custom_domain": true
+        }
+      ]
+    }
   }
 }

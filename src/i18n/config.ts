@@ -8,6 +8,11 @@ export const SITE = {
   author: 'Zheyu',
   github: 'https://github.com/heyszy',
   githubHandle: 'heyszy',
+  x: 'https://x.com/zheyuhl',
+  xHandle: 'zheyuhl',
+  email: 'support@zheyu.me',
+  source: 'https://github.com/heyszy/blog',
+  sourceLabel: 'heyszy/blog',
   defaultOgImage: '/og-default.png',
 } as const;
 
@@ -15,24 +20,24 @@ export const UI = {
   zh: {
     langTag: 'zh-CN',
     siteTitle: 'Zheyu',
-    homeTitle: 'Zheyu · 个人博客与科技 Daily',
+    homeTitle: 'Zheyu',
     siteDescription: 'Zheyu 的个人博客与 Daily 每日观察。',
     nav: {
-      posts: '文章',
+      posts: 'Posts',
       daily: 'Daily',
-      about: '关于',
     },
     home: {
-      postsHeading: '文章',
+      postsHeading: 'Posts',
       dailyHeading: 'Daily',
+      elsewhereHeading: 'Elsewhere',
       viewAll: '全部',
       empty: '暂时还没有文章。',
       emptyDaily: '暂时还没有 Daily。',
     },
     posts: {
-      title: '文章',
+      title: 'Posts',
       description: '技术笔记、工程实践与个人随笔。',
-      backToList: '返回文章',
+      backToList: '返回 Posts',
     },
     daily: {
       title: 'Daily',
@@ -48,10 +53,6 @@ export const UI = {
       newer: '上一篇',
       older: '下一篇',
     },
-    about: {
-      title: '关于',
-      description: '关于 Zheyu 与这个博客。',
-    },
     notFound: {
       title: '页面未找到',
       message: '你访问的页面不存在或已被移动。',
@@ -60,21 +61,20 @@ export const UI = {
     themeToggle: '切换浅色/深色主题',
     langSwitchLabel: 'EN',
     langSwitchTitle: 'Switch to English',
-    rssLabel: 'RSS',
   },
   en: {
     langTag: 'en-US',
     siteTitle: 'Zheyu',
-    homeTitle: 'Zheyu · Personal Blog & Tech Daily',
+    homeTitle: 'Zheyu',
     siteDescription: "Zheyu's personal blog and Daily notes.",
     nav: {
       posts: 'Posts',
       daily: 'Daily',
-      about: 'About',
     },
     home: {
       postsHeading: 'Posts',
       dailyHeading: 'Daily',
+      elsewhereHeading: 'Elsewhere',
       viewAll: 'All',
       empty: 'No posts yet.',
       emptyDaily: 'No Daily issues yet.',
@@ -98,10 +98,6 @@ export const UI = {
       newer: 'Newer',
       older: 'Older',
     },
-    about: {
-      title: 'About',
-      description: 'About Zheyu and this blog.',
-    },
     notFound: {
       title: 'Page not found',
       message: 'The page you are looking for does not exist or has moved.',
@@ -110,7 +106,6 @@ export const UI = {
     themeToggle: 'Toggle light/dark theme',
     langSwitchLabel: '中文',
     langSwitchTitle: '切换到中文',
-    rssLabel: 'RSS',
   },
 } as const;
 
@@ -127,15 +122,16 @@ export function localePath(locale: Locale, path = '/'): string {
   return `/${locale}${normalized.replace(/\/+$/, '')}`;
 }
 
-export function formatDate(date: Date, locale: Locale, short = false): string {
-  if (short) {
+export function formatDate(date: Date, locale: Locale): string {
+  if (locale === 'zh') {
+    const y = date.getFullYear();
     const m = String(date.getMonth() + 1).padStart(2, '0');
     const d = String(date.getDate()).padStart(2, '0');
-    return `${m}-${d}`;
+    return `${y}-${m}-${d}`;
   }
-  return new Intl.DateTimeFormat(locale === 'zh' ? 'zh-CN' : 'en-US', {
-    year: 'numeric',
-    month: locale === 'zh' ? 'long' : 'short',
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
     day: 'numeric',
+    year: 'numeric',
   }).format(date);
 }

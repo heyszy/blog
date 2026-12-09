@@ -135,7 +135,6 @@ const jsonLd = [
   author={authorName}
   tags={tags}
   jsonLd={jsonLd}
-  activeNav={isDaily ? 'daily' : 'posts'}
 >
   <div class="reading-progress" aria-hidden="true"></div>
   <article class="article-shell">
@@ -147,18 +146,13 @@ const jsonLd = [
     />
 
     <header class="article-header">
-      <h1 class="article-title">{title}</h1>
+      <div class="article-title-row">
+        <h1 class="article-title">{title}</h1>
+        <time class="article-date" datetime={pubDate.toISOString()}>
+          {formatDate(pubDate, locale)}
+        </time>
+      </div>
       <div class="article-meta">
-        {
-          author && (
-            <>
-              <span>{author}</span>
-              <span class="meta-sep" aria-hidden="true">·</span>
-            </>
-          )
-        }
-        <time datetime={pubDate.toISOString()}>{formatDate(pubDate, locale)}</time>
-        <span class="meta-sep" aria-hidden="true">·</span>
         <span>{t.post.readingTime(post.readingMinutes)}</span>
         {
           updatedDate && (
@@ -252,24 +246,92 @@ const jsonLd = [
         updateBar();
       }
 
-      // Active TOC scroll-spy (accurate even on fast scroll or jump)
-      const tocLinks = [...document.querySelectorAll('.toc-desktop .toc-list a')];
-      if (!tocLinks.length) return;
-      const targets = tocLinks
-        .map((a) => ({ a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
-        .filter((x) => x.el);
+      // Mobile floating TOC popover toggle
+      const mobileRoot = document.querySelector('[data-toc-mobile]');
+      const trigger = mobileRoot?.querySelector('[data-toc-trigger]');
+      const panel = mobileRoot?.querySelector('[data-toc-panel]');
+      const backdrop = mobileRoot?.querySelector('[data-toc-backdrop]');
+      const closeBtn = mobileRoot?.querySelector('[data-toc-close]');
+      const fabLabel = mobileRoot?.querySelector('[data-toc-label]');
+
+      const setTocOpen = (open) => {
+        if (!mobileRoot || !trigger || !panel) return;
+        mobileRoot.classList.toggle('is-open', open);
+        document.documentElement.classList.toggle('toc-lock', open);
+        trigger.setAttribute('aria-expanded', String(open));
+        panel.setAttribute('aria-hidden', String(!open));
+      };
+
+      // Prevent background scroll chaining on iOS Safari when TOC popover is open
+      const mobileList = mobileRoot?.querySelector('.toc-mobile-list');
+      backdrop?.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      panel?.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!mobileList || !mobileList.contains(e.target)) {
+            e.preventDefault();
+            return;
+          }
+          if (mobileList.scrollHeight <= mobileList.clientHeight) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      trigger?.addEventListener('click', () => {
+        setTocOpen(!mobileRoot.classList.contains('is-open'));
+      });
+      backdrop?.addEventListener('click', () => setTocOpen(false));
+      closeBtn?.addEventListener('click', () => setTocOpen(false));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileRoot?.classList.contains('is-open')) {
+          setTocOpen(false);
+        }
+      });
+      mobileRoot?.querySelectorAll('.toc-mobile-list a').forEach((a) => {
+        a.addEventListener('click', () => setTocOpen(false));
+      });
+
+      // Active TOC scroll-spy (desktop + mobile)
+      const desktopLinks = [...document.querySelectorAll('.toc-desktop .toc-list a')];
+      const mobileLinks = [...document.querySelectorAll('.toc-mobile-list a')];
+      const allLinks = [...desktopLinks, ...mobileLinks];
+      if (!allLinks.length) return;
+
+      const slugSet = new Map();
+      for (const a of allLinks) {
+        const id = a.getAttribute('href')?.slice(1);
+        if (!id) continue;
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (!slugSet.has(id)) {
+          slugSet.set(id, { id, el, text: a.textContent?.trim() || '', links: [] });
+        }
+        slugSet.get(id).links.push(a);
+      }
+      const targets = [...slugSet.values()];
       if (!targets.length) return;
 
       let spyTicking = false;
       const updateActiveToc = () => {
         let current = targets[0];
+        let passedFirst = false;
         for (const item of targets) {
           if (item.el.getBoundingClientRect().top <= 140) {
             current = item;
+            passedFirst = true;
           }
         }
         for (const item of targets) {
-          item.a.classList.toggle('is-active', item === current);
+          const active = item === current;
+          for (const a of item.links) {
+            a.classList.toggle('is-active', active);
+          }
+        }
+        if (fabLabel) {
+          const defaultLabel = fabLabel.getAttribute('data-default-label') || '';
+          fabLabel.textContent = passedFirst ? current.text : defaultLabel;
         }
         spyTicking = false;
       };

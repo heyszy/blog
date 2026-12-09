@@ -6,37 +6,22 @@ interface Props {
   posts: ContentItem[];
   locale: Locale;
   emptyText?: string;
-  dateMode?: 'year' | 'short';
 }
 
-const { posts, locale, emptyText, dateMode = 'year' } = Astro.props;
+const { posts, locale, emptyText } = Astro.props;
 const fallbackEmpty = emptyText ?? UI[locale].home.empty;
-
-let lastYear: number | null = null;
-const rows = posts.map((post) => {
-  const date = post.entry.data.pubDate;
-  if (dateMode === 'short') {
-    return { post, dateLabel: formatDate(date, locale, true), showDate: true };
-  }
-  const year = date.getFullYear();
-  const showDate = year !== lastYear;
-  lastYear = year;
-  return { post, dateLabel: String(year), showDate };
-});
 ---
 
 {
-  rows.length === 0 ? (
+  posts.length === 0 ? (
     <p class="empty-state">{fallbackEmpty}</p>
   ) : (
     <ul class="entry-list">
-      {rows.map(({ post, dateLabel, showDate }, idx) => (
+      {posts.map((post, idx) => (
         <li class="entry-item" style={`--stagger: ${Math.min(idx, 10)}`}>
           <a href={post.url} class="entry-row">
-            <span class="entry-year" aria-hidden={!showDate ? 'true' : undefined}>
-              {showDate ? dateLabel : ''}
-            </span>
             <span class="entry-title">{post.entry.data.title}</span>
+            <span class="entry-date">{formatDate(post.entry.data.pubDate, locale)}</span>
           </a>
         </li>
       ))}

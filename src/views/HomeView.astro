@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageControls from '../components/PageControls.astro';
 import PostList from '../components/PostList.astro';
 import { getOtherLocale, localePath, SITE, UI, type Locale } from '../i18n/config';
 import { getDailyByLocale, getPostsByLocale } from '../lib/posts';
@@ -36,7 +37,7 @@ const jsonLd = {
       '@id': `${SITE.url}/#person`,
       name: SITE.author,
       url: SITE.url,
-      sameAs: [SITE.github],
+      sameAs: [SITE.github, SITE.x],
     },
   ],
 };
@@ -49,37 +50,103 @@ const jsonLd = {
   switchHref={alternateUrl}
   hreflangUrl={alternateUrl}
   jsonLd={jsonLd}
+  isHome
 >
-  <h1 class="sr-only">{t.homeTitle}</h1>
+  <header class="home-header">
+    <h1 class="home-title">{t.homeTitle}</h1>
+    <PageControls locale={locale} switchHref={alternateUrl} />
+  </header>
 
-  <section class="home-section" aria-label={t.home.postsHeading}>
-    <div class="section-bar">
-      <h2 class="section-label">{t.home.postsHeading}</h2>
-      <a href={localePath(locale, '/posts')} class="section-more">
-        <span>{t.home.viewAll}</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-    <PostList posts={recentPosts} locale={locale} emptyText={t.home.empty} />
-  </section>
+  <div class="home-sections">
+    <section class="home-grid" aria-label={t.home.postsHeading}>
+      <h2 class="grid-label">
+        <a href={localePath(locale, '/posts')}>{t.home.postsHeading}</a>
+      </h2>
+      <div class="grid-body">
+        <PostList posts={recentPosts} locale={locale} emptyText={t.home.empty} />
+        {
+          allPosts.length > recentPosts.length && (
+            <a href={localePath(locale, '/posts')} class="grid-more">
+              <span>{t.home.viewAll}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          )
+        }
+      </div>
+    </section>
 
-  {
-    recentDaily.length > 0 && (
-      <section class="home-section" aria-label={t.home.dailyHeading}>
-        <div class="section-bar">
-          <h2 class="section-label">{t.home.dailyHeading}</h2>
-          <a href={localePath(locale, '/daily')} class="section-more">
-            <span>{t.home.viewAll}</span>
-            <span class="arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-        <PostList
-          posts={recentDaily}
-          locale={locale}
-          emptyText={t.home.emptyDaily}
-          dateMode="short"
-        />
-      </section>
-    )
-  }
+    {
+      recentDaily.length > 0 && (
+        <section class="home-grid" aria-label={t.home.dailyHeading}>
+          <h2 class="grid-label">
+            <a href={localePath(locale, '/daily')}>{t.home.dailyHeading}</a>
+          </h2>
+          <div class="grid-body">
+            <PostList
+              posts={recentDaily}
+              locale={locale}
+              emptyText={t.home.emptyDaily}
+            />
+            {allDaily.length > recentDaily.length && (
+              <a href={localePath(locale, '/daily')} class="grid-more">
+                <span>{t.home.viewAll}</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="home-grid" aria-label={t.home.elsewhereHeading}>
+      <h2 class="grid-label">{t.home.elsewhereHeading}</h2>
+      <div class="grid-body">
+        <ul class="entry-list elsewhere-list">
+          <li class="entry-item">
+            <a
+              href={SITE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="entry-row"
+            >
+              <span class="entry-title elsewhere-entry">
+                <span>GitHub</span><span class="elsewhere-comma" aria-hidden="true">, </span><span class="entry-sub">@{SITE.githubHandle}</span>
+              </span>
+            </a>
+          </li>
+          <li class="entry-item">
+            <a
+              href={SITE.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="entry-row"
+            >
+              <span class="entry-title elsewhere-entry">
+                <span>X</span><span class="elsewhere-comma" aria-hidden="true">, </span><span class="entry-sub">@{SITE.xHandle}</span>
+              </span>
+            </a>
+          </li>
+          <li class="entry-item">
+            <a href={`mailto:${SITE.email}`} class="entry-row">
+              <span class="entry-title elsewhere-entry">
+                <span>Email</span><span class="elsewhere-comma" aria-hidden="true">, </span><span class="entry-sub">{SITE.email}</span>
+              </span>
+            </a>
+          </li>
+          <li class="entry-item">
+            <a
+              href={SITE.source}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="entry-row"
+            >
+              <span class="entry-title elsewhere-entry">
+                <span>Source</span><span class="elsewhere-comma" aria-hidden="true">, </span><span class="entry-sub">{SITE.sourceLabel}</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
