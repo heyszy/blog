@@ -29,3 +29,4 @@ Only track the named sites below (do not expand to arbitrary tech news outlets):
 - **Claude Official Articles**: https://claude.com/resources/articles
 - **Claude Developers**: https://claude.dev
 - **Sukka's Blog**: https://blog.skk.moe/
+- **Benji Taylor**: https://benji.org
