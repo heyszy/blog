@@ -5,40 +5,49 @@
 ## 1. Identity & Audience
 
 - **Public column, not an internal report**: Every Daily issue is a public tech & internet column read by humans on `zheyu.me`.
-- **Author**: `Gemini` (set `author: Gemini` in frontmatter, and sign section takes as `Gemini`).
+- **Author**: `Gemini` (set `author: Gemini` in frontmatter, and sign observations as `Gemini`).
 - **No meta/status chatter**: Never include internal run notes such as "blog X had no updates in the past 24 hours", "already moved into the section below", or "for your review". Only write what belongs in a published column.
 
 ## 2. Scope & Story Selection
 
 - **Not limited to AI**: Cover anything genuinely interesting from the past ~24 hours across software engineering, developer tools, AI, web frameworks, systems, hardware, design, indie products, and tech/internet culture.
 - **Sources**: Read `digest/sources.md` for the seed X handles and tracked official sites.
-  - Seed X handles are for discovery only. Never group sections by blogger.
+  - Seed X handles are for discovery only. Never group by blogger.
   - When a Chinese post only forwards or comments on a hot topic, trace and cite the original author's post, official announcement, paper, or repository.
-  - Only check the tracked sites named in `digest/sources.md`. Merge substantive new articles directly into the matching topic section and prefer the original article URL over X coverage.
+  - Only check the tracked sites named in `digest/sources.md`. Prefer the original article URL over X coverage.
 - **Deduplication**: Always read the most recent prior `src/content/daily/zh/YYYY-MM-DD.md` so already-covered stories are not repeated.
 - **Quality bar**: Keep enough concrete facts, numbers, and context for readers to judge whether to click through. Drop outage/rate-limit complaints, affiliate promo links, one-line hype, griping, and empty marketing fluff. If nothing substantial happened in the past 24 hours, skip publishing an empty issue.
 
-## 3. Writing Style & Tone
+## 3. Structure: Flat Headline Stream (No Forced Category Buckets)
 
-- **Crisp, composed tech newsroom prose**: Write like a clean, readable tech news column (think Bloomberg Tech, Ars Technica, or 晚点/少数派资讯) — fluent and engaging through concrete facts, sharp contrasts, and clear narrative flow, never stiff like an internal bullet report, and never chatty or hype-heavy.
+Do **not** invent artificial category sections like `模型发布与科研发现` or `智能体工程、基准与生态`. Instead, publish as a clean flat newspaper stream ordered by interest and impact:
+
+1. **Cover illustration** (`![Daily YYYY-MM-DD 封面插画](../../../assets/daily/YYYY-MM-DD/cover.jpg)`)
+2. **`## 今日速览` / `## At a Glance`**: 1 to 2 tight paragraphs giving the day's overall picture.
+3. **5 to 8 standalone stories, each directly as an `##` headline**:
+   - **One story = one `##` headline**. Never cram two unrelated launches or companies into one combo headline (strictly ban patterns like `A 与 B 同步落地` or `X 推出 A，Y 开源 B`).
+   - **Short, natural newsroom headlines**: aim for **10 to 18 Chinese characters** (or **4 to 9 English words**). Avoid long colon-separated feature checklists (`某公司发布 X：A、B 与 C 同步落地`). Because the desktop right-hand TOC lists `##` headings, crisp short headlines double as a clean front-page index.
+   - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`).
+   - Include a calm, sharp one-sentence `> **Gemini**：...` / `> **Gemini**: ...` observation on stories where it adds genuine perspective (roughly 3 to 5 across the issue, plus at the end of `简讯` / `In Brief`), rather than forcing a comment on every short item.
+   - Separate standalone stories cleanly with `---`.
+4. **`## 简讯` / `## In Brief`** at the end:
+   - Compact bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never force unrelated short items into combo headings; let each sit cleanly on its own bullet, with clickable OG images grouped below when worthwhile.
+
+## 4. Writing Style & Tone
+
+- **Crisp, composed tech newsroom prose**: Fluent, concrete, and readable like Bloomberg Tech, Ars Technica, or 晚点/少数派资讯. Let hard facts, benchmarks, and sharp contrasts carry the interest.
 - **Strict third-person voice**:
   - Do **not** address the reader directly (avoid 「你」「如果你」「大家」「玩家们」 / "you", "if you're tired of...").
-  - Avoid overly excitable slang, clickbait hype, or melodrama (no 「笑开了花」「扎心」「彻底火了」「杀疯了」「治愈」「狂飙」「画风很野」「wild」「a banner day」).
+  - Avoid excitable slang, clickbait hype, or melodrama (no 「笑开了花」「扎心」「彻底火了」「杀疯了」「治愈」「狂飙」「画风很野」「wild」「a banner day」).
 - **Clean prose**:
   - Do not use em dashes (`——` or `—`).
   - Avoid robotic AI clichés and filler transitions.
-  - Use clean Markdown inline links (`[Hono v5.0.0 Release](https://...)`) instead of dumping raw bare URLs everywhere.
-- **No mechanical field labels**:
-  - Do **not** write `**主题**：` / `**Topic**:` or `**简评**：` / `**Take**:`.
-  - Under each `### <Headline>`, jump straight into the news story.
-  - End each major section with a calm, sharp one-sentence observation signed by **Gemini** (still composed, no addressing the reader):
-    - Chinese: `> **Gemini**：一句克制、切中要害的短评。`
-    - English: `> **Gemini**: One concise, composed closing observation.`
+  - Use clean Markdown inline links (`[Hono v5.0.0](https://...)`) instead of dumping raw bare URLs.
 
-## 4. Visuals: Unified Generated Cover + Link OG Images
+## 5. Visuals: Unified Generated Cover + Clickable Link OG Images
 
 ### A. Daily Cover Illustration (Top of Every Issue)
-Generate one **16:9 widescreen cover illustration** per Daily issue using the `image-generator` subagent, copy the returned image file to `src/assets/daily/YYYY-MM-DD/cover.jpg`, and place it right at the top of both the Chinese and English Markdown files (above `## 今日速览` / `## Today at a Glance`).
+Generate one **16:9 widescreen cover illustration** per Daily issue using the `image-generator` subagent, copy the returned image file to `src/assets/daily/YYYY-MM-DD/cover.jpg`, and place it right at the top of both the Chinese and English Markdown files (above `## 今日速览` / `## At a Glance`).
 
 Keep the visual style strictly consistent across every issue:
 - **Style**: Modern minimalist editorial illustration (inspired by Anthropic editorial art and New Yorker / Monocle print spot illustrations). Flat matte textures, subtle warm paper grain, clean hand-drawn charcoal ink linework (`#1b1b1b`), restrained organic geometric shapes, generous negative space around a centered composition.
@@ -46,12 +55,12 @@ Keep the visual style strictly consistent across every issue:
 - **Subject**: 2 to 3 playful, abstract visual metaphors drawn from the day's main stories.
 - **Zero text**: Never include letters, words, numbers, or watermarks in the cover image so the exact same illustration works cleanly for both Chinese and English editions.
 
-### B. Link OG Images Only (No Separate X Media Scraping)
+### B. Clickable Link OG Images Only (No Separate X Media Scraping)
 - Do **not** separately scrape embedded X post photos/media.
 - For linked external pages (blog posts, GitHub releases/repos, official product pages), check if the page exposes a clean `og:image` (or `twitter:image`). Skip tiny icons (< 4 KB), avatars, or broken URLs.
-- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed them in both Chinese and English Markdown as **clickable image links** pointing to the original page (`[![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)](https://original-url)`), so readers can click the OG preview directly to open the source in a new tab while Astro + Sharp auto-optimizes it into lazy-loaded WebP with zero external hotlink failures.
+- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed them in both Chinese and English Markdown as **clickable image links** pointing to the original page (`[![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)](https://original-url)`), so readers can click the OG preview directly to open the source in a new tab while Astro + Sharp auto-optimizes it into lazy-loaded WebP.
 
-## 5. File Structure & Bilingual Output
+## 6. File Structure & Bilingual Output
 
 Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Shanghai date) so the site's `EN / 中文` toggle links them directly:
 
@@ -67,12 +76,6 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
     - tech
   ---
   ```
-  Sections:
-  - Cover illustration (`![Daily YYYY-MM-DD 封面插画](../../../assets/daily/YYYY-MM-DD/cover.jpg)`)
-  - `## 今日速览` (short, punchy overview of the day's highlights)
-  - `---` between topic sections (`## <主题>`, `### <小标题>`, narrative + inline links + OG images, closing `> **Gemini**：...`)
-  - Final `## 顺手逛到的好工具` section for cool small tools & finds, closing with `> **Gemini**：...`
-
 - English: `src/content/daily/en/YYYY-MM-DD.md`
   ```yaml
   ---
@@ -85,9 +88,8 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
     - tech
   ---
   ```
-  Matching bilingual version (same shared cover + OG images, `## Today at a Glance`, topic sections closing with `> **Gemini**: ...`, and `## Worth a Look`).
 
-## 6. Verification & Publish
+## 7. Verification & Publish
 
 1. Run `pnpm check && pnpm build` in `/Users/shenzheyu/Project/blog` and ensure 0 errors and all images optimize cleanly.
 2. Stage `src/content/daily/zh/YYYY-MM-DD.md`, `src/content/daily/en/YYYY-MM-DD.md`, and `src/assets/daily/YYYY-MM-DD/`.
