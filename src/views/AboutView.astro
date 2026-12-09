@@ -38,44 +38,6 @@ const jsonLd = {
   </header>
 
   <div class="prose">
-    {
-      locale === 'zh' ? (
-        <>
-          <p>
-            你好，我是 <strong>Zheyu</strong>。这里是我用来记录技术笔记、工程实践和一些零散思考的个人博客。
-          </p>
-          <p>
-            这个站点使用 <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> 构建为纯静态页面，部署在 Cloudflare Workers 边缘节点上——没有追踪脚本、没有沉重的第三方字体，只保留干净的文字和极快的打开速度。
-          </p>
-          <h2>联系与订阅</h2>
-          <ul>
-            <li>
-              GitHub：<a href={SITE.github} target="_blank" rel="noopener noreferrer">@{SITE.githubHandle}</a>
-            </li>
-            <li>
-              RSS：<a href="/rss.xml">中文订阅源</a> / <a href="/en/rss.xml">English Feed</a>
-            </li>
-          </ul>
-        </>
-      ) : (
-        <>
-          <p>
-            Hi, I&apos;m <strong>Zheyu</strong>. This is my personal blog for engineering notes, software craft, and occasional essays.
-          </p>
-          <p>
-            The site is built as static HTML with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> and served from Cloudflare Workers edge locations — no trackers, no heavy web fonts, just readable typography that loads instantly.
-          </p>
-          <h2>Links</h2>
-          <ul>
-            <li>
-              GitHub: <a href={SITE.github} target="_blank" rel="noopener noreferrer">@{SITE.githubHandle}</a>
-            </li>
-            <li>
-              RSS: <a href="/en/rss.xml">English Feed</a> / <a href="/rss.xml">中文订阅源</a>
-            </li>
-          </ul>
-        </>
-      )
-    }
+    {locale === 'zh' ? <p>嘿，我是 Zheyu。</p> : <p>Hey, I&apos;m Zheyu.</p>}
   </div>
 </BaseLayout>

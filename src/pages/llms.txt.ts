@@ -23,6 +23,8 @@ export const GET: APIRoute = async () => {
     '## Core Pages',
     `- [Home (中文)](${SITE.url}/)`,
     `- [Home (English)](${SITE.url}/en)`,
+    `- [Posts Index (中文)](${SITE.url}/posts)`,
+    `- [Posts Index (English)](${SITE.url}/en/posts)`,
     `- [Daily Index (中文)](${SITE.url}/daily)`,
     `- [Daily Index (English)](${SITE.url}/en/daily)`,
     `- [About (中文)](${SITE.url}/about)`,

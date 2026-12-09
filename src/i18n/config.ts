@@ -24,10 +24,16 @@ export const UI = {
       about: '关于',
     },
     home: {
+      postsHeading: '文章',
       dailyHeading: 'Daily',
-      viewAllDaily: '全部',
+      viewAll: '全部',
       empty: '暂时还没有文章。',
       emptyDaily: '暂时还没有 Daily。',
+    },
+    posts: {
+      title: '文章',
+      description: '技术笔记、工程实践与个人随笔。',
+      backToList: '返回文章',
     },
     daily: {
       title: 'Daily',
@@ -77,10 +83,16 @@ export const UI = {
       about: 'About',
     },
     home: {
+      postsHeading: 'Posts',
       dailyHeading: 'Daily',
-      viewAllDaily: 'All',
+      viewAll: 'All',
       empty: 'No posts yet.',
       emptyDaily: 'No Daily issues yet.',
+    },
+    posts: {
+      title: 'Posts',
+      description: 'Engineering notes, software craft, and essays.',
+      backToList: 'Back to Posts',
     },
     daily: {
       title: 'Daily',

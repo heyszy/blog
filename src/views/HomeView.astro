@@ -10,10 +10,11 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = UI[locale];
-const [posts, allDaily] = await Promise.all([
+const [allPosts, allDaily] = await Promise.all([
   getPostsByLocale(locale),
   getDailyByLocale(locale),
 ]);
+const recentPosts = allPosts.slice(0, 10);
 const recentDaily = allDaily.slice(0, 12);
 const alternateUrl = localePath(getOtherLocale(locale), '/');
 const homeUrl = new URL(localePath(locale, '/'), SITE.url).toString();
@@ -48,12 +49,18 @@ const jsonLd = {
   switchHref={alternateUrl}
   hreflangUrl={alternateUrl}
   jsonLd={jsonLd}
-  activeNav="posts"
 >
   <h1 class="sr-only">{t.homeTitle}</h1>
 
-  <section class="home-section" aria-label={t.nav.posts}>
-    <PostList posts={posts} locale={locale} emptyText={t.home.empty} />
+  <section class="home-section" aria-label={t.home.postsHeading}>
+    <div class="section-bar">
+      <h2 class="section-label">{t.home.postsHeading}</h2>
+      <a href={localePath(locale, '/posts')} class="section-more">
+        <span>{t.home.viewAll}</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <PostList posts={recentPosts} locale={locale} emptyText={t.home.empty} />
   </section>
 
   {
@@ -62,7 +69,7 @@ const jsonLd = {
         <div class="section-bar">
           <h2 class="section-label">{t.home.dailyHeading}</h2>
           <a href={localePath(locale, '/daily')} class="section-more">
-            <span>{t.home.viewAllDaily}</span>
+            <span>{t.home.viewAll}</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
         </div>

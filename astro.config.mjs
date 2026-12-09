@@ -9,6 +9,8 @@ function collectContentLastmod() {
   const map = new Map();
   let latestZh = 0;
   let latestEn = 0;
+  let latestPostsZh = 0;
+  let latestPostsEn = 0;
   let latestDailyZh = 0;
   let latestDailyEn = 0;
 
@@ -41,9 +43,11 @@ function collectContentLastmod() {
         const ts = date.getTime();
         if (locale === 'zh') {
           latestZh = Math.max(latestZh, ts);
+          if (kind === 'posts') latestPostsZh = Math.max(latestPostsZh, ts);
           if (kind === 'daily') latestDailyZh = Math.max(latestDailyZh, ts);
         } else {
           latestEn = Math.max(latestEn, ts);
+          if (kind === 'posts') latestPostsEn = Math.max(latestPostsEn, ts);
           if (kind === 'daily') latestDailyEn = Math.max(latestDailyEn, ts);
         }
       }
@@ -52,6 +56,8 @@ function collectContentLastmod() {
 
   if (latestZh) map.set(`${SITE_URL}/`, new Date(latestZh).toISOString());
   if (latestEn) map.set(`${SITE_URL}/en`, new Date(latestEn).toISOString());
+  if (latestPostsZh) map.set(`${SITE_URL}/posts`, new Date(latestPostsZh).toISOString());
+  if (latestPostsEn) map.set(`${SITE_URL}/en/posts`, new Date(latestPostsEn).toISOString());
   if (latestDailyZh) map.set(`${SITE_URL}/daily`, new Date(latestDailyZh).toISOString());
   if (latestDailyEn) map.set(`${SITE_URL}/en/daily`, new Date(latestDailyEn).toISOString());
   return map;

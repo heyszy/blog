@@ -30,14 +30,14 @@ const [translatedItem, adjacent] = await Promise.all([
   findTranslatedItem(post),
   getAdjacentItems(post),
 ]);
-const fallbackAlt = post.kind === 'daily' ? '/daily' : '/';
+const fallbackAlt = post.kind === 'daily' ? '/daily' : '/posts';
 const switchHref = translatedItem
   ? translatedItem.url
   : localePath(getOtherLocale(locale), fallbackAlt);
 const { title, description, pubDate, updatedDate, author, tags, ogImage } = post.entry.data;
 const isDaily = post.kind === 'daily';
-const backHref = isDaily ? localePath(locale, '/daily') : localePath(locale, '/');
-const backLabel = isDaily ? t.daily.backToList : t.post.backToHome;
+const backHref = isDaily ? localePath(locale, '/daily') : localePath(locale, '/posts');
+const backLabel = isDaily ? t.daily.backToList : t.posts.backToList;
 const seoTitle = buildSeoTitle(post);
 
 let resolvedOgImage = ogImage;
@@ -71,29 +71,18 @@ const breadcrumbItems = [
     name: t.siteTitle,
     item: new URL(localePath(locale, '/'), SITE.url).toString(),
   },
-  ...(isDaily
-    ? [
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: t.daily.title,
-          item: new URL(localePath(locale, '/daily'), SITE.url).toString(),
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: title,
-          item: articleUrl,
-        },
-      ]
-    : [
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: title,
-          item: articleUrl,
-        },
-      ]),
+  {
+    '@type': 'ListItem',
+    position: 2,
+    name: isDaily ? t.daily.title : t.posts.title,
+    item: new URL(localePath(locale, isDaily ? '/daily' : '/posts'), SITE.url).toString(),
+  },
+  {
+    '@type': 'ListItem',
+    position: 3,
+    name: title,
+    item: articleUrl,
+  },
 ];
 
 const jsonLd = [
