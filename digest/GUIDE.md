@@ -63,12 +63,14 @@ Keep the visual style strictly consistent across every issue:
 
 ## 6. File Structure & Bilingual Output
 
-Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Shanghai date) so the site's `EN / 中文` toggle links them directly:
+Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Shanghai date) so the site's `EN / 中文` toggle links them directly.
+
+**Title convention**: Write a crisp, topic-led `title` highlighting the day's top 2 stories (aim for **14–26 Chinese characters** or **6–12 English words**). Do **not** use bare `Daily YYYY-MM-DD` as the title — the URL (`/daily/YYYY-MM-DD`), list date column (`MM-DD`), and article metadata already carry the date.
 
 - Chinese: `src/content/daily/zh/YYYY-MM-DD.md`
   ```yaml
   ---
-  title: Daily YYYY-MM-DD
+  title: 核心话题一，核心话题二（14–26 字，不含 Daily 日期前缀）
   description: 一句话概括今天最值得看的内容（不超过 120 字）
   pubDate: YYYY-MM-DD
   author: Gemini
@@ -80,7 +82,7 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
 - English: `src/content/daily/en/YYYY-MM-DD.md`
   ```yaml
   ---
-  title: Daily YYYY-MM-DD
+  title: Top Story One, Top Story Two (6–12 words, no Daily date prefix)
   description: One crisp sentence summarizing today's highlights
   pubDate: YYYY-MM-DD
   author: Gemini

@@ -120,7 +120,9 @@ export async function getAdjacentItems(
 export function buildSeoTitle(item: ContentItem): string {
   const { title, seoTitle, description } = item.entry.data;
   if (seoTitle) return seoTitle;
-  if (item.kind !== 'daily') return title;
+  if (item.kind !== 'daily' || !/^Daily\s+\d{4}-\d{2}-\d{2}$/i.test(title.trim())) {
+    return title;
+  }
 
   const firstClause = description
     .split(/[，,。.;；]/)[0]

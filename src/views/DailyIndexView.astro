@@ -27,5 +27,10 @@ const alternateUrl = localePath(getOtherLocale(locale), '/daily');
     <p>{t.daily.description}</p>
   </header>
 
-  <PostList posts={issues} locale={locale} emptyText={t.home.emptyDaily} />
+  <PostList
+    posts={issues}
+    locale={locale}
+    emptyText={t.home.emptyDaily}
+    dateMode="short"
+  />
 </BaseLayout>
