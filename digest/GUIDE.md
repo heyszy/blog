@@ -31,7 +31,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
    - Include a calm, sharp one-sentence `> **Gemini**：...` / `> **Gemini**: ...` observation on stories where it adds genuine perspective (roughly 3 to 5 across the issue, plus at the end of `简讯` / `In Brief`), rather than forcing a comment on every short item.
    - Separate standalone stories cleanly with `---`.
 4. **`## 简讯` / `## In Brief`** at the end:
-   - Compact bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never force unrelated short items into combo headings; let each sit cleanly on its own bullet, with clickable OG images grouped below when worthwhile.
+   - Compact **text-only** bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never stack a pile of OG images at the bottom of `简讯` / `In Brief`.
 
 ## 4. Writing Style & Tone
 
@@ -55,10 +55,11 @@ Keep the visual style strictly consistent across every issue:
 - **Subject**: 2 to 3 playful, abstract visual metaphors drawn from the day's main stories.
 - **Zero text**: Never include letters, words, numbers, or watermarks in the cover image so the exact same illustration works cleanly for both Chinese and English editions.
 
-### B. Clickable Link OG Images Only (No Separate X Media Scraping)
+### B. Clickable Link OG Images Only (No Separate X Media Scraping, No Image Piles)
 - Do **not** separately scrape embedded X post photos/media.
-- For linked external pages (blog posts, GitHub releases/repos, official product pages), check if the page exposes a clean `og:image` (or `twitter:image`). Skip tiny icons (< 4 KB), avatars, or broken URLs.
-- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed them in both Chinese and English Markdown as **clickable image links** pointing to the original page (`[![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)](https://original-url)`), so readers can click the OG preview directly to open the source in a new tab while Astro + Sharp auto-optimizes it into lazy-loaded WebP.
+- **One story, at most one image**: Place an OG image directly beneath the standalone `##` story it belongs to. Never stack multiple images from different items together (and keep `## 简讯` / `## In Brief` text-only). Only place multiple images together if one single story genuinely requires them.
+- **Quality over quantity**: It is much better for a story to have no image than to show a generic, repetitive auto-generated template card (such as default Hugging Face gradient cards). Only keep OG images that add real visual value (custom editorial artwork, product UI screenshots, distinctive project cards). Skip tiny icons (< 4 KB), avatars, or broken URLs.
+- Download verified OG images locally to `src/assets/daily/YYYY-MM-DD/<short-slug>.<ext>` and embed each directly under its own `##` story in both Chinese and English Markdown as a **clickable image link** pointing to the original page (`[![caption](../../../assets/daily/YYYY-MM-DD/<short-slug>.<ext>)](https://original-url)`), so readers can click it to open the source in a new tab while Astro + Sharp auto-optimizes it into lazy-loaded WebP.
 
 ## 6. File Structure & Bilingual Output
 
