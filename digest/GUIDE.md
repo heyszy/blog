@@ -30,7 +30,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
 3. **5 to 8 standalone stories, each directly as an `##` headline**:
    - **One story = one `##` headline**. Never cram two unrelated launches or companies into one combo headline (strictly ban patterns like `A 与 B 同步落地` or `X 推出 A，Y 开源 B`).
    - **Short, natural newsroom headlines**: aim for **10 to 18 Chinese characters** (or **4 to 9 English words**). Avoid long colon-separated feature checklists (`某公司发布 X：A、B 与 C 同步落地`). Because the desktop right-hand TOC lists `##` headings, crisp short headlines double as a clean front-page index.
-   - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`), and do **not** add `> **Gemini**：...` / `> **Gemini**: ...` commentary blocks.
+   - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`).
    - Do **not** use Markdown horizontal rules (`---`) between stories — every `##` heading already renders an extending hairline divider, so adding `---` creates redundant double lines.
 4. **`## 简讯` / `## In Brief`** at the end:
    - Compact **text-only** bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never stack a pile of OG images at the bottom of `简讯` / `In Brief`.
