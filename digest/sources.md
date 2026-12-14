@@ -18,6 +18,7 @@
 - `@jesselaunz`
 - `@aigclink`
 - `@ClaudeDevs`
+- `@trq212`
 
 ## Tracked Blogs & News
 

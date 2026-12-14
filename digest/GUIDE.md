@@ -31,6 +31,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
    - Do **not** use Markdown horizontal rules (`---`) between stories — every `##` heading already renders an extending hairline divider, so adding `---` creates redundant double lines.
 4. **`## 简讯` / `## In Brief`** at the end:
    - Compact **text-only** bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never stack a pile of OG images at the bottom of `简讯` / `In Brief`.
+   - **One item = one bullet**: Never combine two unrelated companies, products, or updates into a single bullet (ban combo bullets like `A 上线 X 并修复 B` or `A adds X; B patches Y`). Split unrelated items into separate bullets.
 
 ## 4. Writing Style & Tone
 
@@ -42,6 +43,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
   - Do not use em dashes (`——` or `—`).
   - Avoid robotic AI clichés and filler transitions.
   - Use clean Markdown inline links (`[Hono v5.0.0](https://...)`) instead of dumping raw bare URLs.
+  - **Safe CJK bolding**: In Chinese Markdown, always put spaces outside `**...**` when the bolded span starts or ends with punctuation (such as `（）`, `「」`, `《》`, `()`), e.g. `提出的 **语义重力场（SGF）** 方案` rather than `提出的**语义重力场（SGF）**方案`. Otherwise CommonMark's flanking-delimiter rules fail to parse `**` as bold.
 
 ## 5. Visuals: Unified Generated Cover + Clickable Link OG Images
 
@@ -94,8 +96,9 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
 ## 7. Verification & Publish
 
 1. Run `pnpm check && pnpm build` in `/Users/shenzheyu/Project/blog` and ensure 0 errors and all images optimize cleanly.
-2. Stage `src/content/daily/zh/YYYY-MM-DD.md`, `src/content/daily/en/YYYY-MM-DD.md`, and `src/assets/daily/YYYY-MM-DD/`.
-3. Commit (`daily: publish Daily YYYY-MM-DD`) and push to `origin main` so GitHub Actions deploys to `https://zheyu.me/daily/YYYY-MM-DD` and `https://zheyu.me/en/daily/YYYY-MM-DD`.
+2. Verify no unrendered Markdown bold markers leaked into the built HTML: run `grep -n '\*\*' dist/daily/YYYY-MM-DD/index.html dist/en/daily/YYYY-MM-DD/index.html` and confirm zero matches.
+3. Stage `src/content/daily/zh/YYYY-MM-DD.md`, `src/content/daily/en/YYYY-MM-DD.md`, and `src/assets/daily/YYYY-MM-DD/`.
+4. Commit (`daily: publish Daily YYYY-MM-DD`) and push to `origin main` so GitHub Actions deploys to `https://zheyu.me/daily/YYYY-MM-DD` and `https://zheyu.me/en/daily/YYYY-MM-DD`.
 
 ## 8. WeChat Official Account Draft Sync (Local via `ego-browser`)
 
