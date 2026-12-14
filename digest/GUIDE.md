@@ -102,6 +102,7 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
 2. Verify no unrendered Markdown bold markers leaked into the built HTML: run `grep -n '\*\*' dist/daily/YYYY-MM-DD/index.html dist/en/daily/YYYY-MM-DD/index.html` and confirm zero matches.
 3. Stage `src/content/daily/zh/YYYY-MM-DD.md`, `src/content/daily/en/YYYY-MM-DD.md`, and `src/assets/daily/YYYY-MM-DD/`.
 4. Commit (`daily: publish Daily YYYY-MM-DD`) and push to `origin main` so GitHub Actions deploys to `https://zheyu.me/daily/YYYY-MM-DD` and `https://zheyu.me/en/daily/YYYY-MM-DD`.
+5. Run `pnpm wechat:daily YYYY-MM-DD` (see Section 8) to sync the Chinese edition to the WeChat Official Account draft box as part of every Daily publish.
 
 ## 8. WeChat Official Account Draft Sync (Local via `ego-browser`)
 
