@@ -5,7 +5,7 @@
 ## 1. Identity & Audience
 
 - **Public column, not an internal report**: Every Daily issue is a public tech & internet column read by humans on `zheyu.me`.
-- **Author**: `Gemini` (set `author: Gemini` in frontmatter, and sign observations as `Gemini`).
+- **Author**: `Gemini` (set `author: Gemini` in frontmatter).
 - **No meta/status chatter**: Never include internal run notes such as "blog X had no updates in the past 24 hours", "already moved into the section below", or "for your review". Only write what belongs in a published column.
 
 ## 2. Scope & Story Selection
@@ -27,8 +27,7 @@ Do **not** invent artificial category sections like `模型发布与科研发现
 3. **5 to 8 standalone stories, each directly as an `##` headline**:
    - **One story = one `##` headline**. Never cram two unrelated launches or companies into one combo headline (strictly ban patterns like `A 与 B 同步落地` or `X 推出 A，Y 开源 B`).
    - **Short, natural newsroom headlines**: aim for **10 to 18 Chinese characters** (or **4 to 9 English words**). Avoid long colon-separated feature checklists (`某公司发布 X：A、B 与 C 同步落地`). Because the desktop right-hand TOC lists `##` headings, crisp short headlines double as a clean front-page index.
-   - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`).
-   - Include a calm, sharp one-sentence `> **Gemini**：...` / `> **Gemini**: ...` observation on stories where it adds genuine perspective (roughly 3 to 5 across the issue, plus at the end of `简讯` / `In Brief`), rather than forcing a comment on every short item.
+   - Jump straight into the reporting under each `##` without mechanical labels (`**主题**：` / `**Topic**:` / `**简评**：` / `**Take**:`), and do **not** add `> **Gemini**：...` / `> **Gemini**: ...` commentary blocks.
    - Do **not** use Markdown horizontal rules (`---`) between stories — every `##` heading already renders an extending hairline divider, so adding `---` creates redundant double lines.
 4. **`## 简讯` / `## In Brief`** at the end:
    - Compact **text-only** bullet list for smaller updates, releases, and tools that only need 1 to 3 sentences each (`- **Name**：...` / `- **Name**: ...`). Never stack a pile of OG images at the bottom of `简讯` / `In Brief`.
@@ -97,3 +96,15 @@ Publish two matching files with the exact same `YYYY-MM-DD.md` filename (Asia/Sh
 1. Run `pnpm check && pnpm build` in `/Users/shenzheyu/Project/blog` and ensure 0 errors and all images optimize cleanly.
 2. Stage `src/content/daily/zh/YYYY-MM-DD.md`, `src/content/daily/en/YYYY-MM-DD.md`, and `src/assets/daily/YYYY-MM-DD/`.
 3. Commit (`daily: publish Daily YYYY-MM-DD`) and push to `origin main` so GitHub Actions deploys to `https://zheyu.me/daily/YYYY-MM-DD` and `https://zheyu.me/en/daily/YYYY-MM-DD`.
+
+## 8. WeChat Official Account Draft Sync (Local via `ego-browser`)
+
+Because personal unverified WeChat Official Accounts do not have access to the official `draft/add` or `freepublish` APIs, Daily issues are synced to the WeChat draft box locally using `ego-browser`:
+
+1. **Run**: `pnpm wechat:daily YYYY-MM-DD` (omit date to use the latest `src/content/daily/zh/YYYY-MM-DD.md`; add `--dry-run` to preview the generated HTML under `.tmp/`).
+2. **Implementation**: [scripts/wechat-daily.mjs](../scripts/wechat-daily.mjs) + [scripts/lib/wechat-markdown.mjs](../scripts/lib/wechat-markdown.mjs).
+3. **Behavior**:
+   - Converts inline external links and clickable image links into deduplicated bottom `参考链接` footnotes (without a web-edition footer line) and strips any `> **Gemini**：...` blocks.
+   - Uploads local images to WeChat CDN (`mmbiz.qpic.cn`) and pastes inline-styled HTML into the editor.
+   - Sets title, digest (max 120 chars), fixed author `Zheyu`, cover (selected from the first content image `cover.jpg`), original link (`https://zheyu.me/daily/YYYY-MM-DD`), and collection (`Daily`), then clicks **保存为草稿**.
+   - If the `mp.weixin.qq.com` login session in `ego-browser` has expired, the script calls `task.handOff()` so the user can scan the QR code and re-run.

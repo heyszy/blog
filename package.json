@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "astro build && wrangler deploy",
-    "cf:preview": "astro build && wrangler dev"
+    "cf:preview": "astro build && wrangler dev",
+    "wechat:daily": "node scripts/wechat-daily.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
