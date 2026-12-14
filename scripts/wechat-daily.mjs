@@ -171,9 +171,16 @@ await page.waitForFunction(
   undefined,
   { timeout: 15000 }
 );
+// Wait for cover crop modal transition to finish before interacting with lower settings
+await page.waitForTimeout(800);
 
 // 5. Set Original Link (原文链接)
 try {
+  await page.evaluate(() => {
+    const el = document.querySelector(".js_article_url_allow_click");
+    if (el) el.scrollIntoView({ block: "center" });
+  });
+  await page.waitForTimeout(300);
   await page.click(".js_article_url_allow_click", { label: "open original link popover" });
   await page.waitForSelector('input[name="source_url"]', { state: "visible", timeout: 3000 });
   await page.fill('input[name="source_url"]', payload.sourceUrl);
