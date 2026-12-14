@@ -116,11 +116,16 @@ export function convertDailyToWechat(mdPath, { siteBaseUrl = "https://zheyu.me" 
   const lines = body.split(/\r?\n/);
   const htmlBlocks = [];
   let listItems = [];
+  let currentH2 = "";
 
   function flushList() {
     if (listItems.length === 0) return;
+    const isAtAGlance = /^(今日速览|at a glance)$/i.test(currentH2);
+    const ulStyle = isAtAGlance
+      ? "margin:10px 0 18px;padding-left:0;list-style-type:none;"
+      : "margin:10px 0 18px;padding-left:20px;list-style-type:disc;";
     htmlBlocks.push(
-      `<ul style="margin:10px 0 18px;padding-left:20px;list-style-type:disc;">\n${listItems.join("\n")}\n</ul>`
+      `<ul style="${ulStyle}">\n${listItems.join("\n")}\n</ul>`
     );
     listItems = [];
   }
@@ -169,6 +174,7 @@ export function convertDailyToWechat(mdPath, { siteBaseUrl = "https://zheyu.me" 
     const h2Match = line.match(/^##\s+(.+)$/);
     if (h2Match) {
       flushList();
+      currentH2 = h2Match[1].trim();
       htmlBlocks.push(
         `<h2 style="margin:28px 0 12px;padding-left:10px;border-left:3px solid #1b1b1b;font-size:17.5px;font-weight:700;color:#1b1b1b;line-height:1.4;">${renderInline(h2Match[1])}</h2>`
       );

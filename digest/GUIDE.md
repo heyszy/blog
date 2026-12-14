@@ -23,7 +23,10 @@
 Do **not** invent artificial category sections like `模型发布与科研发现` or `智能体工程、基准与生态`. Instead, publish as a clean flat newspaper stream ordered by interest and impact:
 
 1. **Cover illustration** (`![Daily YYYY-MM-DD 封面插画](../../../assets/daily/YYYY-MM-DD/cover.jpg)`)
-2. **`## 今日速览` / `## At a Glance`**: 1 to 2 tight paragraphs giving the day's overall picture.
+2. **`## 今日速览` / `## At a Glance`**: Emoji-prefixed bullet list summarizing the issue's key stories (`- <emoji> ...`):
+   - **One item = one news story**: Never combine two unrelated stories into a single bullet.
+   - **Concise & scannable**: Keep each item to **at most 50 Chinese characters** (or **at most ~15 English words** in the English edition) so it fits cleanly on 1–2 mobile lines.
+   - Use a distinct, relevant leading emoji per line (`⚖️`, `📐`, `🔍`, `⚡`, `🧠`, `🧬`, `🕹️`, `🔐`, `🚨`, etc.) without bolding or trailing periods.
 3. **5 to 8 standalone stories, each directly as an `##` headline**:
    - **One story = one `##` headline**. Never cram two unrelated launches or companies into one combo headline (strictly ban patterns like `A 与 B 同步落地` or `X 推出 A，Y 开源 B`).
    - **Short, natural newsroom headlines**: aim for **10 to 18 Chinese characters** (or **4 to 9 English words**). Avoid long colon-separated feature checklists (`某公司发布 X：A、B 与 C 同步落地`). Because the desktop right-hand TOC lists `##` headings, crisp short headlines double as a clean front-page index.
