@@ -125,6 +125,27 @@ await page.click(editorSelector, { label: "focus editor for paste" });
 await page.keyboard.paste({ html: finalHtml, text: payload.title });
 await page.waitForTimeout(1500);
 
+// Remove trailing empty block if ProseMirror left one after pasting <section>
+const hasTrailingEmpty = await page.evaluate(() => {
+  const editors = document.querySelectorAll('.ProseMirror');
+  const body = editors[editors.length - 1];
+  const last = body?.lastElementChild;
+  if (!last || last.textContent.trim() !== "" || last.querySelector("img")) return false;
+  last.scrollIntoView({ block: "end" });
+  return true;
+});
+if (hasTrailingEmpty) {
+  await page.evaluate(() => {
+    const editors = document.querySelectorAll('.ProseMirror');
+    const body = editors[editors.length - 1];
+    const last = body?.lastElementChild;
+    if (last && last.textContent.trim() === "" && !last.querySelector("img")) {
+      last.remove();
+    }
+  });
+  await page.waitForTimeout(300);
+}
+
 // 3. Fill Title, Author, Digest
 await page.click('.title-editor__input .ProseMirror', { label: "focus title editor" });
 await page.keyboard.insertText(payload.title);

@@ -213,7 +213,7 @@ export function convertDailyToWechat(mdPath, { siteBaseUrl = "https://zheyu.me" 
     const liMatch = line.match(/^[-*]\s+(.+)$/);
     if (liMatch) {
       listItems.push(
-        `<li style="margin-bottom:8px;font-size:15px;line-height:1.75;color:#2b2b2b;">${renderInline(liMatch[1])}</li>`
+        `<li style="margin-bottom:8px;font-size:15px;line-height:1.75;color:#2b2b2b;"><p style="margin:0;font-size:15px;line-height:1.75;color:#2b2b2b;">${renderInline(liMatch[1])}</p></li>`
       );
       continue;
     }
@@ -233,11 +233,11 @@ export function convertDailyToWechat(mdPath, { siteBaseUrl = "https://zheyu.me" 
     );
     const refItems = references
       .map(
-        (r) =>
-          `<p style="margin:0 0 6px;font-size:12.5px;line-height:1.6;color:#666666;word-break:break-all;">[${r.idx}] ${escapeHtml(r.label)}：${escapeHtml(r.url)}</p>`
+        (r, idx) =>
+          `<p style="margin:0${idx === references.length - 1 ? "" : " 0 6px"};font-size:12.5px;line-height:1.6;color:#666666;word-break:break-all;">[${r.idx}] ${escapeHtml(r.label)}：${escapeHtml(r.url)}</p>`
       )
       .join("\n");
-    htmlBlocks.push(`<section style="margin:0 0 18px;">\n${refItems}\n</section>`);
+    htmlBlocks.push(`<section style="margin:0;">\n${refItems}\n</section>`);
   }
 
   const html = `<section style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;padding:4px 2px;">\n${htmlBlocks.join("\n")}\n</section>`;
