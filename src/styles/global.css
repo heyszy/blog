@@ -828,6 +828,9 @@ html[lang^="zh"] .prose {
   display: block;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .prose ul,
@@ -885,9 +888,17 @@ html[lang^="zh"] .prose {
   display: block;
   margin: 1.25rem 0 1.5rem;
   -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
   transition: transform var(--duration-smooth) var(--ease-smooth),
     box-shadow var(--duration-smooth) var(--ease-smooth),
     filter 220ms ease;
+}
+
+.prose img::selection,
+.prose a:has(> img)::selection {
+  background: transparent;
 }
 
 html[data-theme="dark"] .prose img {
