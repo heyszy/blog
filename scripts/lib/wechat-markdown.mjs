@@ -141,16 +141,11 @@ export function convertDailyToWechat(mdPath, { siteBaseUrl = "https://zheyu.me" 
     const clickableImgMatch = line.match(/^\[!\[([^\]]*)\]\(([^)]+)\)\]\((https?:\/\/[^)\s]+)\)$/);
     if (clickableImgMatch) {
       flushList();
-      const [, alt, imgRel, url] = clickableImgMatch;
-      const idx = addReference(alt || "图片来源", url);
+      const [, alt, imgRel] = clickableImgMatch;
       const placeholder = registerImage(imgRel, alt);
-      const caption = alt ? `${escapeHtml(alt)} [${idx}]` : "";
       htmlBlocks.push(
         `<figure style="margin:16px 0 18px;text-align:center;">` +
           `<img src="${placeholder}" alt="${escapeHtml(alt)}" style="display:block;max-width:100%;height:auto;border-radius:6px;margin:0 auto;" />` +
-          (caption
-            ? `<figcaption style="margin-top:6px;font-size:12.5px;color:#777777;line-height:1.5;">${caption}</figcaption>`
-            : "") +
           `</figure>`
       );
       continue;

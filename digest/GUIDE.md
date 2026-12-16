@@ -111,7 +111,7 @@ Because personal unverified WeChat Official Accounts do not have access to the o
 1. **Run**: `pnpm wechat:daily YYYY-MM-DD` (omit date to use the latest `src/content/daily/zh/YYYY-MM-DD.md`; add `--dry-run` to preview the generated HTML under `.tmp/`).
 2. **Implementation**: [scripts/wechat-daily.mjs](../scripts/wechat-daily.mjs) + [scripts/lib/wechat-markdown.mjs](../scripts/lib/wechat-markdown.mjs).
 3. **Behavior**:
-   - Converts inline external links and clickable image links into deduplicated bottom `参考链接` footnotes (without a web-edition footer line) and strips any `> **Gemini**：...` blocks.
+   - Converts inline external links into deduplicated bottom `参考链接` footnotes (without image captions or a web-edition footer line) and strips any `> **Gemini**：...` blocks.
    - Uploads local images to WeChat CDN (`mmbiz.qpic.cn`) and pastes inline-styled HTML into the editor.
    - Sets title, digest (max 120 chars), fixed author `Zheyu`, cover (selected from the first content image `cover.jpg`), original link (`https://zheyu.me/daily/YYYY-MM-DD`), and collection (`Daily`), then clicks **保存为草稿**.
    - If the `mp.weixin.qq.com` login session in `ego-browser` has expired, the script calls `task.handOff()` so the user can scan the QR code and re-run.
