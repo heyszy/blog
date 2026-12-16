@@ -827,6 +827,7 @@ html[lang^="zh"] .prose {
 .prose a:has(> img) {
   display: block;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .prose ul,
@@ -883,23 +884,26 @@ html[lang^="zh"] .prose {
   border: 1px solid var(--border);
   display: block;
   margin: 1.25rem 0 1.5rem;
+  -webkit-tap-highlight-color: transparent;
   transition: transform var(--duration-smooth) var(--ease-smooth),
     box-shadow var(--duration-smooth) var(--ease-smooth),
     filter 220ms ease;
-}
-
-.prose img:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
 }
 
 html[data-theme="dark"] .prose img {
   filter: brightness(0.92) contrast(1.02);
 }
 
-html[data-theme="dark"] .prose img:hover {
-  filter: brightness(1) contrast(1);
-  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65);
+@media (hover: hover) and (pointer: fine) {
+  .prose img:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+  }
+
+  html[data-theme="dark"] .prose img:hover {
+    filter: brightness(1) contrast(1);
+    box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.65);
+  }
 }
 
 .prose :not(pre) > code {
