@@ -151,9 +151,10 @@ await page.evaluate(() => {
   }
 });
 
-// 3. Fill Title, Author, Digest
+// 3. Fill Title, Author, Digest (WeChat rejects emoji/special symbols in titles)
+const wechatTitle = payload.title.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, "").replace(/\s{2,}/g, " ").trim();
 await page.click('.title-editor__input .ProseMirror', { label: "focus title editor" });
-await page.keyboard.insertText(payload.title);
+await page.keyboard.insertText(wechatTitle);
 await page.fill('input[name="author"]', payload.author);
 await page.fill('textarea[name="digest"]', payload.digest);
 
@@ -196,9 +197,41 @@ try {
   console.warn("Original link setup skipped:", err?.message || err);
 }
 
-// 6. Save as Draft
+// 6. Save as Draft and VERIFY save succeeded (URL gains appmsgid or "已保存" toast appears)
 await page.click('loc=role:button[name="保存为草稿"]', { label: "save article as draft" });
-await new Promise((r) => setTimeout(r, 2500));
+const saveVerified = await page.waitForFunction(
+  () =>
+    location.href.includes("appmsgid=") ||
+    document.body.innerText.includes("已保存") ||
+    document.body.innerText.includes("保存成功"),
+  undefined,
+  { timeout: 10000 }
+).then(() => true).catch(() => false);
+
+const saveDiag = await page.evaluate(() => {
+  const tips = [...document.querySelectorAll('.weui-desktop-tips, .weui-desktop-dialog, .js_error_msg, [class*="toast"], [class*="err"], [role="alert"]')]
+    .map((el) => el.innerText?.trim())
+    .filter(Boolean)
+    .slice(0, 10);
+  const titleVal = document.querySelector('.title-editor__input .ProseMirror')?.innerText?.trim() || "";
+  const bodyLen = (() => {
+    const editors = document.querySelectorAll('.ProseMirror');
+    const body = editors[editors.length - 1];
+    return body ? body.innerText.trim().length : 0;
+  })();
+  const hasCover = (() => {
+    const preview = document.querySelector(".js_cover_preview_new");
+    return Boolean(preview && getComputedStyle(preview).backgroundImage.includes("mmbiz.qpic.cn"));
+  })();
+  return { url: location.href, tips, titleVal, bodyLen, hasCover };
+});
+
+if (!saveVerified) {
+  const shotPath = await page.screenshot();
+  console.error(JSON.stringify({ status: "SAVE_FAILED", saveDiag, screenshot: shotPath }, null, 2));
+  await task.finish({ keep: ["p1"] });
+  process.exit(1);
+}
 
 console.log(JSON.stringify({
   status: "DRAFT_SAVED",
@@ -207,6 +240,7 @@ console.log(JSON.stringify({
   sourceUrl: payload.sourceUrl,
   uploadedImages: Object.keys(uploadedUrlMap).length,
   coverPath: payload.coverPath,
+  saveDiag,
   url: await page.url(),
 }));
 
