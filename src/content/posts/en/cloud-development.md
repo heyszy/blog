@@ -28,7 +28,7 @@ Later, I discovered [InstaBox](https://instabox.sh), which has since become my m
 
 When I first came across it on X, folks in the Chinese tech community were mostly talking about using its free machine to set up a proxy server, when its potential goes way beyond that. (I genuinely don't understand why everyone's first instinct upon getting a cloud server is to turn it into a proxy 😂)
 
-InstaBox gives everyone a free US machine with 4 vCPUs, 8GB RAM, and a 20GB disk. When I started using it, only Linux was available; now it supports macOS, Windows, and even GPU rentals. To my surprise, the Linux templates even include [Omarchy](https://omarchy.org). Honestly, I'd been watching Omarchy go from zero to one on X without ever finding the right excuse to try it—didn't expect my first time would be inside InstaBox.
+As a startup, InstaBox is remarkably generous—they give everyone a free US machine with 4 vCPUs, 8GB RAM, and a 20GB disk. When I started using it, only Linux was available; now it supports macOS, Windows, and even GPU rentals. To my surprise, the Linux templates even include [Omarchy](https://omarchy.org). Honestly, I'd been watching Omarchy go from zero to one on X without ever finding the right excuse to try it—didn't expect my first time would be inside InstaBox.
 
 ## How I Use InstaBox
 

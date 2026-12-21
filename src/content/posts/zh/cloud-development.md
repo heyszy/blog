@@ -28,7 +28,7 @@ tags:
 
 最早在 X 上刷到它时，中文圈都在说要拿它送的免费机器搭梯子，其实它的潜力远不止于此。（我实在不明白，为啥大家拿到一台云服务器，第一想法都是拿来搭梯子 😂）
 
-InstaBox 给每个人都提供了一台免费的美国机器，4C8G，以及一块 20GB 硬盘。我刚开始用的时候只提供 Linux，现在已经支持 macOS、Windows，甚至还可以租用 GPU。令我意外的是，Linux 的 template 里竟然有 [Omarchy](https://omarchy.org)。说真的，在 X 上看着 Omarchy 从 0 到 1，一直没有合适的机会尝试，没想到是在 InstaBox 里用上了。
+InstaBox 作为一家创业公司非常慷慨，他们给每个人都提供了一台免费的美国机器，4C8G，以及一块 20GB 硬盘。我刚开始用的时候只提供 Linux，现在已经支持 macOS、Windows，甚至还可以租用 GPU。令我意外的是，Linux 的 template 里竟然有 [Omarchy](https://omarchy.org)。说真的，在 X 上看着 Omarchy 从 0 到 1，一直没有合适的机会尝试，没想到是在 InstaBox 里用上了。
 
 ## 我怎么用 InstaBox
 
